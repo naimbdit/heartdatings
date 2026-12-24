@@ -7,6 +7,7 @@
 <title>HeartDatings</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<script src="https://libtl.com/sdk.js" data-zone="12562770" data-sdk="show_12562770"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -39,6 +40,11 @@ h1{font-size:23px;letter-spacing:-.6px;margin:6px 0 2px}
 .info{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:#fff}
 .info h2{font-size:27px;letter-spacing:-.6px;overflow-wrap:anywhere}
 .info p{font-size:13px;line-height:1.5;opacity:.92;margin-top:4px;overflow-wrap:anywhere}
+.status{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(0,0,0,.45);margin-bottom:6px}
+.boosted{display:none;position:absolute;top:18px;left:16px;z-index:2;padding:5px 11px;border-radius:20px;background:var(--violet);color:#fff;font-size:11px;font-weight:800}
+.points{background:var(--grad);color:#fff;border-radius:22px;padding:18px;text-align:center;margin-bottom:12px;font-size:13px}
+.points strong{display:block;font-size:44px;line-height:1.2}
+.boost{text-align:center}.boost em{font-style:normal;font-size:30px;display:block}.boost p{font-size:12px;color:var(--muted);margin:4px 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .chip{font-size:11px;font-weight:700;padding:5px 11px;border-radius:20px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px)}
 .more{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:12px;background:rgba(20,5,30,.4);color:#fff;font-weight:800}
@@ -133,11 +139,12 @@ nav .badge{right:18%;top:2px}
     <div class="card" id="card">
       <img id="cardImg" alt="">
       <button class="more" onclick="openSafety()" aria-label="Report or block">⋯</button>
+      <span class="boosted" id="cardBoost">🚀 Boosted</span>
       <div class="stamp" id="likeStamp">LIKE</div><div class="stamp" id="nopeStamp">NOPE</div>
-      <div class="info"><h2 id="cardName">Loading...</h2><p id="cardBio"></p><div class="chips" id="cardChips"></div></div>
+      <div class="info"><span class="status" id="cardStatus"></span><h2 id="cardName">Loading...</h2><p id="cardBio"></p><div class="chips" id="cardChips"></div></div>
     </div>
   </div>
-  <div class="empty" id="noMore" style="display:none"><em>🌸</em><h3>No more profiles</h3>Change your filters or check again later.<br><button class="pill" onclick="refresh()">Refresh</button></div>
+  <div class="empty" id="noMore" style="display:none"><em>🌸</em><h3>No more profiles</h3>Change your filters or check again later.<br><button class="pill" onclick="refresh()">Refresh</button> <button class="pill solid" onclick="invite()">Invite friend</button></div>
   <div class="actions" id="actions">
     <button class="act" onclick="undo()" aria-label="Undo">↩️</button>
     <button class="act" onclick="swipe('no')" aria-label="Pass" style="color:#ff5c73">✕</button>
@@ -145,7 +152,6 @@ nav .badge{right:18%;top:2px}
     <button class="act" onclick="swipe('super')" aria-label="Super Like" style="color:var(--violet)">★<i class="badge" id="superCount">1</i></button>
   </div>
   <div class="box super-box"><b>⭐ Super Likes left: <span id="superTotal">0</span></b><small id="superDetail"></small></div>
-  <div class="box reward"><div><b>🎁 Get 1 Super Like</b>Watch a full rewarded ad.</div><button class="pill" id="adBtn" onclick="watchAd()">▶ Watch</button></div>
 </section>
 
 <section class="page" id="likes">
@@ -157,6 +163,14 @@ nav .badge{right:18%;top:2px}
 <section class="page" id="matches">
   <h1>Matches 💕</h1><div class="sub">Say hello on Telegram.</div>
   <div id="matchesList"></div>
+</section>
+
+<section class="page" id="reward">
+  <h1>Reward 🎁</h1><div class="sub">Complete tasks and boost your profile.</div>
+  <div class="points">Your points<strong id="points">0</strong></div>
+  <div class="box reward"><div><b>▶️ Task 1</b>+1 point</div><button class="pill solid task" onclick="doTask(1)">Start</button></div>
+  <div class="box reward"><div><b>▶️ Task 2</b>+1 point</div><button class="pill solid task" onclick="doTask(2)">Start</button></div>
+  <div class="box boost"><em>🚀</em><b>Profile Boost</b><p>Be shown first for 30 minutes.</p><button class="primary" id="boostBtn" onclick="boost()">Boost · 20 points</button></div>
 </section>
 
 <section class="page" id="profile">
@@ -184,6 +198,7 @@ nav .badge{right:18%;top:2px}
   <button class="on" data-page="discover" onclick="showPage('discover')"><span>🔥</span>Discover</button>
   <button data-page="likes" onclick="showPage('likes')"><span>💗</span>Likes<i class="badge" id="likeBadge" style="display:none"></i></button>
   <button data-page="matches" onclick="showPage('matches')"><span>💬</span>Matches</button>
+  <button data-page="reward" onclick="showPage('reward')"><span>🎁</span>Reward</button>
   <button data-page="profile" onclick="showPage('profile')"><span>👤</span>Profile</button>
 </nav>
 
@@ -214,6 +229,7 @@ nav .badge{right:18%;top:2px}
 const firebaseConfig={apiKey:"AIzaSyChJ8tohKmBoRi3oR03N6tpgQbrjmTEYjE",authDomain:"heartdatings.firebaseapp.com",projectId:"heartdatings",storageBucket:"heartdatings.firebasestorage.app",messagingSenderId:"1026854186781",appId:"1:1026854186781:web:3a34d102241553e513fbf4",measurementId:"G-BD3JLZWMYT"};
 const CLOUDINARY_NAME="gc9myfef", CLOUDINARY_PRESET="heartdatings";
 const AD_REWARD_ID="67664", AD_INTER_ID="int-67665", AD_EVERY=5;
+const MONETAG_FN='show_12562770', BOOST_COST=20, BOOST_MS=30*60*1000, APP_LINK='https://t.me/heartdatings_bot';
 const DEFAULT_IMG="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f4d9ea"/><circle cx="50" cy="40" r="17" fill="#c99ac0"/><path d="M18 92c3-24 17-32 32-32s29 8 32 32z" fill="#c99ac0"/></svg>');
 const INTERESTS=["Music","Movies","Travel","Food","Gaming","Cricket","Football","Books","Photography","Fitness","Coding","Art"];
 
@@ -226,7 +242,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('hd_'+(tgUser?.
 let db,uid,me={},ready=false,busy=false;
 let queue=[],history=[],liked=new Set(),passed=new Set(),blocked=new Set(store.get('blocked',[]));
 let filters=store.get('filters',{gender:"",min:18,max:120});
-let picked=[],tab='in',swipes=0,rewardAd,interAd,adBusy=false,toastTimer;
+let picked=[],tab='in',swipes=0,rewardAd,interAd,adBusy=false,boosting=false,toastTimer;
 
 const now=()=>firebase.firestore.FieldValue.serverTimestamp();
 const myRef=()=>db.collection('profiles').doc(uid);
@@ -276,7 +292,7 @@ async function start(){
     me={...me,...data};hide('welcome');haptic('medium');await enter();
   }catch(e){console.error(e);toast('Could not start: '+(e.code||e.message));syncStart()}
 }
-async function enter(){fillForm();updateSuper();saveContact();await refresh();countLikes()}
+async function enter(){fillForm();updateSuper();updateReward();saveContact();ping();await refresh();countLikes()}
 
 /* Telegram id/username live in a separate doc that only matches can read (see firestore.rules) */
 async function saveContact(){
@@ -292,6 +308,26 @@ async function openChat(id){
     tg?.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank');
   }catch(e){console.error(e);toast('Could not open chat.')}
 }
+
+/* ---------- online / offline ---------- */
+const ONLINE_MS=5*60*1000, PING_MS=2*60*1000;
+const seenMs=p=>p.lastSeen?.toMillis?.()||0;
+function statusText(p){
+  const t=seenMs(p);
+  if(!t) return '⚫ Offline';
+  const d=Date.now()-t;
+  if(d<ONLINE_MS) return '🟢 Online';
+  const m=Math.floor(d/60000);
+  if(m<60) return `⚫ Offline · ${m}m ago`;
+  if(m<1440) return `⚫ Offline · ${Math.floor(m/60)}h ago`;
+  return `⚫ Offline · ${Math.floor(m/1440)}d ago`;
+}
+function ping(){
+  if(!ready||!me.name||document.visibilityState!=='visible') return;
+  myRef().set({lastSeen:now()},{merge:true}).catch(e=>console.warn('lastSeen not saved',e));
+}
+setInterval(ping,PING_MS);
+document.addEventListener('visibilitychange',ping);
 
 /* ---------- profile ---------- */
 function fillForm(){
@@ -343,9 +379,11 @@ async function refresh(){
     const mine=await db.collection('likes').where('fromUid','==',uid).get();
     liked=new Set(mine.docs.map(d=>d.data().toUid));
     const all=await db.collection('profiles').limit(200).get();
-    queue=all.docs.map(d=>({...d.data(),id:d.id})).filter(p=>p.id!==uid&&complete(p)&&p.isActive!==false&&!liked.has(p.id)&&!blocked.has(p.id)
+    const top=await db.collection('profiles').where('boostUntil','>',Date.now()).limit(50).get();
+    const found=new Map([...all.docs,...top.docs].map(d=>[d.id,{...d.data(),id:d.id}]));
+    queue=[...found.values()].filter(p=>p.id!==uid&&complete(p)&&p.isActive!==false&&!liked.has(p.id)&&!blocked.has(p.id)
       &&(!filters.gender||p.gender===filters.gender)&&p.age>=filters.min&&p.age<=filters.max)
-      .sort(()=>Math.random()-.5);
+      .sort(()=>Math.random()-.5).sort((a,b)=>isBoosted(b)-isBoosted(a));
     render();
   }catch(e){console.error(e);toast('Could not load profiles.');queue=[];render()}
 }
@@ -355,6 +393,8 @@ function render(){
   $('stage').style.display=$('actions').style.display=p?'':'none';$('noMore').style.display=p?'none':'block';
   if(!p) return;
   img($('cardImg'),p.photoUrl);
+  $('cardStatus').textContent=statusText(p);
+  $('cardBoost').style.display=isBoosted(p)?'block':'none';
   $('cardName').textContent=`${p.name}, ${p.age}`;
   $('cardBio').textContent=(p.city?`📍 ${p.city} · `:'')+(p.bio||"Let's get to know each other ❤️");
   $('cardChips').replaceChildren(...(Array.isArray(p.interests)?p.interests.slice(0,5):[]).map(i=>el('span','chip',i)));
@@ -456,7 +496,7 @@ async function renderList(box,entries,button,empty){
     if(!d.exists||blocked.has(d.id))return;
     const p={...d.data(),id:d.id},row=el('div','box row'),photo=el('img'),info=el('div','grow');
     img(photo,p.photoUrl);
-    info.append(el('h3','',(entries[n][1]==='super'?'⭐ ':'')+(p.name||'User')+(p.age?`, ${p.age}`:'')),el('p','',p.city||p.bio||'Say hello ❤️'));
+    info.append(el('h3','',(entries[n][1]==='super'?'⭐ ':'')+(p.name||'User')+(p.age?`, ${p.age}`:'')),el('p','',statusText(p)+(p.city?` · ${p.city}`:'')));
     row.append(photo,info);if(button)row.append(button(p));rows.push(row);
   });
   box.replaceChildren(...(rows.length?rows:[emptyState(...empty)]));
@@ -484,19 +524,70 @@ function showPage(page){
 
 /* ---------- ads ---------- */
 try{if(window.Adsgram){rewardAd=Adsgram.init({blockId:AD_REWARD_ID});interAd=Adsgram.init({blockId:AD_INTER_ID})}}catch(e){console.warn(e)}
+const monetagReady=()=>typeof window[MONETAG_FN]==='function';
+
+/* every AD_EVERY swipes: AdsGram, Monetag, AdsGram... (falls back to the other one) */
 async function maybeInterstitial(){
-  if(++swipes%AD_EVERY||adBusy||!interAd||$('match').classList.contains('show'))return;
-  adBusy=true;try{await interAd.show()}catch(e){console.warn(e)}finally{adBusy=false}
+  if(++swipes%AD_EVERY||adBusy||$('match').classList.contains('show'))return;
+  const ads=[()=>{if(!interAd)throw new Error('no AdsGram');return interAd.show()},()=>{if(!monetagReady())throw new Error('no Monetag');return window[MONETAG_FN]()}];
+  if((swipes/AD_EVERY)%2===0) ads.reverse();
+  adBusy=true;
+  try{for(const ad of ads){try{await ad();break}catch(e){console.warn(e)}}}
+  finally{adBusy=false}
 }
-async function watchAd(){
-  if(adBusy)return;if(!rewardAd)return toast('Ad is not available right now.');
-  adBusy=true;$('adBtn').disabled=true;
+
+/* ---------- reward: tasks and profile boost ---------- */
+const isBoosted=p=>Number(p.boostUntil)>Date.now();
+const points=()=>Number.isInteger(me.points)?me.points:0;
+function updateReward(){
+  $('points').textContent=points();
+  const left=Math.max(0,Math.ceil(((Number(me.boostUntil)||0)-Date.now())/1000));
+  $('boostBtn').disabled=left>0||boosting;
+  $('boostBtn').textContent=left?`Boost active · ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:`Boost · ${BOOST_COST} points`;
+}
+setInterval(()=>{if(ready)updateReward()},1000);
+
+async function doTask(n){
+  if(adBusy)return;
+  if(!ready||!me.name)return toast('Please wait a moment.');
+  if(n===1?!rewardAd:!monetagReady())return toast('Task is not available right now.');
+  adBusy=true;document.querySelectorAll('.task').forEach(b=>b.disabled=true);
+  let done=false;
   try{
-    const r=await rewardAd.show();
-    if(r?.done&&!r.error){me.bonusSuperLikes=bonus()+1;updateSuper();await myRef().set({bonusSuperLikes:me.bonusSuperLikes},{merge:true});toast('🎉 1 Super Like added!')}
-    else toast('Ad was not completed.');
-  }catch(e){console.warn(e);toast('Ad unavailable. Try later.')}
-  finally{adBusy=false;$('adBtn').disabled=false}
+    if(n===1){const r=await rewardAd.show();done=!!(r?.done&&!r.error)}
+    else{await window[MONETAG_FN]();done=true}
+    if(!done) toast('Task was not completed.');
+  }catch(e){console.warn(e);toast('Task unavailable. Try later.')}
+  if(done){
+    try{
+      await myRef().set({points:firebase.firestore.FieldValue.increment(1)},{merge:true});
+      me.points=points()+1;updateReward();toast('+1 point 🎉');
+    }catch(e){console.error(e);toast('Point not saved: '+(e.code||e.message))}
+  }
+  adBusy=false;document.querySelectorAll('.task').forEach(b=>b.disabled=false);
+}
+
+async function boost(){
+  if(boosting||!ready)return;
+  if(!complete(me)){toast('Complete your profile first.');return showPage('profile')}
+  if(points()<BOOST_COST)return toast(`You need ${BOOST_COST-points()} more points.`);
+  boosting=true;updateReward();
+  try{
+    const data=await db.runTransaction(async t=>{
+      const d=(await t.get(myRef())).data()||{};
+      if(isBoosted(d))return {points:d.points,boostUntil:d.boostUntil};
+      if((d.points||0)<BOOST_COST)throw new Error('Not enough points');
+      const next={points:d.points-BOOST_COST,boostUntil:Date.now()+BOOST_MS};
+      t.update(myRef(),next);return next;
+    });
+    Object.assign(me,data);toast('🚀 Boost activated!');
+  }catch(e){console.error(e);toast('Boost failed: '+(e.code||e.message))}
+  finally{boosting=false;updateReward()}
+}
+
+function invite(){
+  const url='https://t.me/share/url?url='+encodeURIComponent(APP_LINK)+'&text='+encodeURIComponent('Join me on HeartDatings ❤️');
+  tg?.openTelegramLink?tg.openTelegramLink(url):window.open(url,'_blank');
 }
 init();
 </script>
