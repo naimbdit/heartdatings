@@ -409,6 +409,7 @@ function render(){
   $('cardName').textContent=p.age?`${p.name}, ${p.age}`:p.name;
   $('cardDemo').style.display=p.demo?'block':'none';
   if(p.demo) $('cardStatus').textContent='Sample card';
+  c.querySelector('.more').style.display=p.demo?'none':'';
   $('cardBio').textContent=(p.city?`📍 ${p.city} · `:'')+(p.bio||"Let's get to know each other ❤️");
   $('cardChips').replaceChildren(...(Array.isArray(p.interests)?p.interests.slice(0,5):[]).map(i=>el('span','chip',i)));
 }
@@ -440,7 +441,7 @@ function showMatch(p){
 }
 async function swipe(action){
   const p=queue[0];if(busy||!p)return;
-  if(p.demo){queue.shift();render();if(action!=='no')toast('This is a sample card, not a real person.');return}
+  if(p.demo){queue.shift();if(action!=='no')toast('This is a sample card, not a real person.');if(queue.length)render();else await refresh();return}
   if(action==='super'&&!freeSuper()&&!bonus()) return toast('No Super Likes left. Watch an ad to get one.');
   busy=true;haptic('light');
   const c=$('card');c.style.transition='transform .28s';
@@ -457,7 +458,7 @@ async function swipe(action){
       }
       history=[];
     }
-    queue.shift();render();maybeInterstitial();
+    queue.shift();if(queue.length)render();else await refresh();maybeInterstitial();
   }catch(e){console.error(e);render();toast('Action failed: '+(e.code||e.message))}
   finally{busy=false}
 }
