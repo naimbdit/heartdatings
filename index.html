@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8fc">
+<title>HeartDatings ❤️</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#fff8fc;
+  color:#292333;
+  min-height:100vh;
+}
+button{cursor:pointer;font-family:inherit;border:0}
+.app{max-width:480px;margin:auto;min-height:100vh;padding-bottom:85px}
+.header{
+  padding:20px 20px 14px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:25px;font-weight:800;color:#ed3982}
+.logo span{color:#9c55e9}
+.sub{font-size:12px;color:#958b9b;margin-top:4px}
+.avatar{
+  width:43px;height:43px;border-radius:50%;
+  object-fit:cover;border:2px solid #f4a2ca;
+}
+.page{display:none;padding:10px 18px}
+.page.active{display:block}
+.heading{font-size:23px;font-weight:800;margin:10px 0 5px}
+.muted{color:#968c9b;font-size:13px;margin-bottom:18px}
+.card{
+  height:510px;max-height:65vh;min-height:390px;
+  position:relative;border-radius:25px;overflow:hidden;
+  background:#e7d5e4;
+  box-shadow:0 10px 30px #8e477a20;
+}
+.card img{width:100%;height:100%;object-fit:cover}
+.card:after{
+  content:"";position:absolute;inset:35% 0 0;
+  background:linear-gradient(transparent,#160b20dc);
+}
+.profile-info{
+  position:absolute;z-index:2;bottom:22px;left:20px;right:15px;
+  color:white;
+}
+.profile-info h2{font-size:28px;margin-bottom:8px}
+.profile-info p{font-size:13px;line-height:1.6}
+.online{
+  background:#21c88a;padding:5px 10px;border-radius:20px;
+  font-size:11px;display:inline-block;margin-bottom:10px;
+}
+.actions{
+  display:flex;justify-content:center;align-items:center;
+  gap:20px;padding:19px 0;
+}
+.action{
+  width:57px;height:57px;border-radius:50%;background:white;
+  box-shadow:0 5px 20px #8e477a18;font-size:25px;
+}
+.action.like{background:#ed3982;color:white;width:66px;height:66px}
+.action.star{color:#9b56e9}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.tag{padding:7px 12px;border-radius:20px;background:#f8e8f2;color:#a44b85;font-size:12px}
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;background:#fff;
+  display:flex;justify-content:space-around;
+  padding:12px 5px calc(12px + env(safe-area-inset-bottom));
+  box-shadow:0 -5px 20px #4b194010;z-index:10;
+}
+.nav-item{
+  background:none;color:#a69ba9;font-size:11px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  min-width:55px;
+}
+.nav-item b{font-size:22px}
+.nav-item.active{color:#ed3982}
+.list-card{
+  display:flex;align-items:center;gap:13px;
+  background:white;padding:13px;border-radius:17px;
+  margin-bottom:11px;box-shadow:0 3px 15px #9e5c8710;
+}
+.list-card img{width:55px;height:55px;border-radius:50%;object-fit:cover}
+.list-card h3{font-size:15px;margin-bottom:5px}
+.list-card p{font-size:12px;color:#998d9b}
+.pink-btn{
+  background:linear-gradient(110deg,#f04489,#a34ce5);
+  color:white;padding:13px 20px;border-radius:14px;font-weight:bold;
+}
+.chat-row{cursor:pointer}
+.chat-box{
+  background:white;border-radius:18px;padding:15px;
+  margin-bottom:12px;display:flex;align-items:center;gap:12px;
+}
+.chat-box img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.chat-box p{font-size:12px;color:#999;margin-top:5px}
+.profile-top{text-align:center;padding:15px}
+.big-avatar{
+  width:110px;height:110px;border-radius:50%;
+  object-fit:cover;border:4px solid #f4a2ca;
+}
+.setting{
+  background:white;padding:17px;border-radius:14px;
+  margin:10px 0;font-size:14px;
+}
+.modal{
+  display:none;position:fixed;inset:0;background:#160a25bb;
+  z-index:20;align-items:center;justify-content:center;padding:20px;
+}
+.modal.show{display:flex}
+.modal-box{
+  background:white;border-radius:25px;padding:28px 20px;
+  text-align:center;width:100%;max-width:350px;
+}
+.modal-box h2{font-size:27px;color:#ed3982;margin:12px 0}
+.modal-box p{color:#8d8291;font-size:14px;margin-bottom:20px}
+.empty{text-align:center;padding:55px 10px;color:#968b9a}
+.empty b{display:block;font-size:45px;margin-bottom:15px}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="header">
+  <div>
+    <div class="logo">Heart<span>Datings</span> ❤️</div>
+    <div class="sub">Find your match</div>
+  </div>
+  <img class="avatar" id="headerAvatar"
+  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150">
+</header>
+
+<!-- DISCOVER -->
+<section class="page active" id="discover">
+  <div class="heading">Discover 💕</div>
+  <div class="muted">Find someone special today</div>
+
+  <div class="card" id="profileCard">
+    <img id="personPhoto"
+    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800">
+    <div class="profile-info">
+      <span class="online">● Online</span>
+      <h2 id="personName">Sophia, 23</h2>
+      <p id="personLocation">📍 Dhaka, Bangladesh</p>
+      <p id="personBio">Love travelling, music and coffee. Looking for meaningful connections. ❤️</p>
+      <div class="tags" id="personTags">
+        <span class="tag">Travel</span>
+        <span class="tag">Music</span>
+        <span class="tag">Coffee</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="action" onclick="nextProfile()">✕</button>
+    <button class="action star" onclick="showMatch()">⭐</button>
+    <button class="action like" onclick="showMatch()">♥</button>
+  </div>
+</section>
+
+<!-- LIKES -->
+<section class="page" id="likes">
+  <div class="heading">Your Likes ❤️</div>
+  <div class="muted">People interested in you</div>
+  <div class="empty">
+    <b>💗</b>
+    No likes yet
+    <p style="font-size:12px;margin-top:10px">Your new likes will appear here.</p>
+  </div>
+</section>
+
+<!-- MATCHES -->
+<section class="page" id="matches">
+  <div class="heading">Your Matches 💕</div>
+  <div class="muted">People you connected with</div>
+  <div id="matchList">
+    <div class="empty"><b>💞</b>No matches yet</div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section class="page" id="chats">
+  <div class="heading">Messages 💬</div>
+  <div class="muted">Your conversations</div>
+  <div id="chatList">
+    <div class="empty"><b>💌</b>No conversations yet</div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="myprofile">
+  <div class="heading">My Profile</div>
+  <div class="profile-top">
+    <img class="big-avatar" id="myAvatar"
+    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300">
+    <h2 style="margin:12px">My Profile</h2>
+    <p class="muted">Welcome to HeartDatings ❤️</p>
+    <button class="pink-btn" onclick="alert('Profile editing coming soon!')">Edit Profile</button>
+  </div>
+  <div class="setting">👤 Personal Information</div>
+  <div class="setting">📸 My Photos</div>
+  <div class="setting">⚙️ Settings</div>
+  <div class="setting">🚫 Blocked Users</div>
+  <div class="setting">🛡️ Privacy & Safety</div>
+  <div class="setting">❓ Help & Support</div>
+</section>
+
+<!-- CALL UI -->
+<section class="page" id="call">
+  <div class="heading">Video Dating 📹</div>
+  <div class="empty">
+    <b>📹</b>
+    Video Calling
+    <p style="margin:12px 0;font-size:13px">Video calling will be available soon.</p>
+    <button class="pink-btn" onclick="go('discover')">Discover People</button>
+  </div>
+</section>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="go('discover',this)">
+    <b>⌕</b>Discover
+  </button>
+  <button class="nav-item" onclick="go('likes',this)">
+    <b>♥</b>Likes
+  </button>
+  <button class="nav-item" onclick="go('matches',this)">
+    <b>💕</b>Matches
+  </button>
+  <button class="nav-item" onclick="go('chats',this)">
+    <b>▤</b>Chat
+  </button>
+  <button class="nav-item" onclick="go('myprofile',this)">
+    <b>♙</b>Profile
+  </button>
+</nav>
+
+</div>
+
+<!-- MATCH POPUP -->
+<div class="modal" id="matchModal">
+  <div class="modal-box">
+    <div style="font-size:65px">💕</div>
+    <h2>It's a Match!</h2>
+    <p>You and <b id="matchName">Sophia</b> liked each other.</p>
+    <button class="pink-btn" onclick="openChat()">Send Message</button>
+    <br><br>
+    <button onclick="closeMatch()" style="background:none;color:#999">Continue Discovering</button>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+const people = [
+ {
+  name:"Sophia, 23",
+  location:"📍 Dhaka, Bangladesh",
+  bio:"Love travelling, music and coffee. Looking for meaningful connections. ❤️",
+  photo:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800",
+  tags:["Travel","Music","Coffee"]
+ },
+ {
+  name:"Olivia, 25",
+  location:"📍 Chittagong, Bangladesh",
+  bio:"Adventure lover, book reader and nature enthusiast. 🌸",
+  photo:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800",
+  tags:["Books","Nature","Art"]
+ },
+ {
+  name:"Emma, 22",
+  location:"📍 Khulna, Bangladesh",
+  bio:"Enjoying life, photography and good conversations. 💕",
+  photo:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800",
+  tags:["Fashion","Travel","Movies"]
+ }
+];
+
+let current=0;
+let selectedName="Sophia";
+
+function renderPerson(){
+ const p=people[current];
+ document.getElementById("personPhoto").src=p.photo;
+ document.getElementById("personName").textContent=p.name;
+ document.getElementById("personLocation").textContent=p.location;
+ document.getElementById("personBio").textContent=p.bio;
+ document.getElementById("personTags").innerHTML=p.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+ selectedName=p.name.split(",")[0];
+}
+
+function nextProfile(){
+ current=(current+1)%people.length;
+ renderPerson();
+}
+
+function showMatch(){
+ document.getElementById("matchName").textContent=selectedName;
+ document.getElementById("matchModal").classList.add("show");
+}
+
+function closeMatch(){
+ document.getElementById("matchModal").classList.remove("show");
+ nextProfile();
+}
+
+function openChat(){
+ document.getElementById("matchModal").classList.remove("show");
+ go("chats");
+ document.getElementById("chatList").innerHTML=`
+ <div class="chat-box">
+ <img src="${people[current].photo}">
+ <div><b>${selectedName}</b><p>Start a conversation ❤️</p></div>
+ </div>`;
+}
+
+function go(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else {
+  const index=["discover","likes","matches","chats","myprofile"].indexOf(id);
+  if(index>=0)document.querySelectorAll(".nav-item")[index].classList.add("active");
+ }
+ window.scrollTo(0,0);
+}
+
+renderPerson();
+</script>
+</body>
+</html>
