@@ -194,6 +194,8 @@ nav .badge{right:18%;top:2px}
     <label>Interests (up to 5)</label><div class="picks" id="interests"></div>
   </div>
   <button class="primary" id="saveBtn" onclick="saveProfile()">Save profile</button>
+  <button class="pill" style="width:100%;margin-top:10px" onclick="checkApp()">Check app status</button>
+  <div class="box" id="status" style="display:none;margin-top:10px;font-size:12px;white-space:pre-line"></div>
 </section>
 </div>
 
@@ -245,7 +247,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('hd_'+(tgUser?.
 let db,uid,me={},ready=false,busy=false;
 let queue=[],history=[],liked=new Set(),passed=new Set(),blocked=new Set(store.get('blocked',[]));
 let filters=store.get('filters',{gender:"",min:18,max:120});
-let picked=[],tab='in',swipes=0,rewardAd,interAd,adBusy=false,boosting=false,toastTimer;
+let picked=[],tab='in',swipes=0,rewardAd,interAd,adBusy=false,boosting=false,feedInfo='Feed not loaded yet',adInfo='No swipe ad tried yet',toastTimer;
 
 const now=()=>firebase.firestore.FieldValue.serverTimestamp();
 const myRef=()=>db.collection('profiles').doc(uid);
@@ -391,12 +393,14 @@ async function refresh(){
     const all=await db.collection('profiles').limit(200).get();
     const top=await db.collection('profiles').where('boostUntil','>',Date.now()).limit(50).get();
     const found=new Map([...all.docs,...top.docs].map(d=>[d.id,{...d.data(),id:d.id}]));
+    const others=[...found.values()].filter(p=>p.id!==uid);
+    feedInfo=`Other profiles in database: ${others.length}\nNo name: ${others.filter(p=>!p.name).length}\nUnder 18: ${others.filter(p=>p.age&&p.age<18).length}\nAlready liked: ${others.filter(p=>liked.has(p.id)).length}\nBlocked: ${others.filter(p=>blocked.has(p.id)).length}\nFilter: ${filters.gender||'everyone'}, ${filters.min}-${filters.max}`;
     queue=[...found.values()].filter(p=>p.id!==uid&&visible(p)&&p.isActive!==false&&!liked.has(p.id)&&!blocked.has(p.id)
       &&(!filters.gender||p.gender===filters.gender)&&(!p.age||(p.age>=filters.min&&p.age<=filters.max)))
       .sort(()=>Math.random()-.5).sort((a,b)=>isBoosted(b)-isBoosted(a));
     if([...found.values()].filter(p=>p.id!==uid&&visible(p)).length<DEMO_UNTIL) queue.push(...demoCards());
     render();
-  }catch(e){console.error(e);toast('Could not load profiles.');queue=[];render()}
+  }catch(e){console.error(e);feedInfo='Load error: '+(e.code||e.message);toast('Could not load profiles.');queue=[];render()}
 }
 function render(){
   const p=queue[0],c=$('card');
@@ -441,7 +445,7 @@ function showMatch(p){
 }
 async function swipe(action){
   const p=queue[0];if(busy||!p)return;
-  if(p.demo){queue.shift();if(action!=='no')toast('This is a sample card, not a real person.');if(queue.length)render();else await refresh();return}
+  if(p.demo){queue.shift();if(action!=='no')toast('This is a sample card, not a real person.');if(queue.length)render();else await refresh();maybeInterstitial();return}
   if(action==='super'&&!freeSuper()&&!bonus()) return toast('No Super Likes left. Watch an ad to get one.');
   busy=true;haptic('light');
   const c=$('card');c.style.transition='transform .28s';
@@ -547,7 +551,7 @@ async function maybeInterstitial(){
   const ads=[()=>{if(!interAd)throw new Error('no AdsGram');return interAd.show()},()=>{if(!monetagReady())throw new Error('no Monetag');return window[MONETAG_FN]()}];
   if((swipes/AD_EVERY)%2===0) ads.reverse();
   adBusy=true;
-  try{for(const ad of ads){try{await ad();break}catch(e){console.warn(e)}}}
+  try{const errs=[];for(const ad of ads){try{await ad();errs.push('Ad shown');break}catch(e){console.warn(e);errs.push(e?.description||e?.message||String(e))}}adInfo=errs.join(' | ')}
   finally{adBusy=false}
 }
 
@@ -598,6 +602,12 @@ async function boost(){
     Object.assign(me,data);toast('🚀 Boost activated!');
   }catch(e){console.error(e);toast('Boost failed: '+(e.code||e.message))}
   finally{boosting=false;updateReward()}
+}
+
+async function checkApp(){
+  await refresh();
+  $('status').style.display='block';
+  $('status').textContent=`${feedInfo}\n\nSwipes this session: ${swipes}\nAdsGram loaded: ${interAd?'yes':'no'}\nMonetag loaded: ${monetagReady()?'yes':'no'}\nLast swipe ad: ${adInfo}`;
 }
 
 function invite(){
