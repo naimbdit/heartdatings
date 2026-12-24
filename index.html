@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,641 +7,169 @@
 <title>HeartDatings ❤️</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-:root{
-  --pink:#ff4385;
-  --purple:#8b5cf6;
-  --bg:#fff7fb;
-  --text:#282238;
-  --muted:#92899d;
-}
-
-body{
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  padding-bottom:90px;
-}
-
+:root{--pink:#ff4385;--purple:#8b5cf6;--bg:#fff7fb;--text:#282238;--muted:#92899d}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:90px}
 button{font-family:inherit;cursor:pointer;border:0}
-
-.app{
-  max-width:520px;
-  margin:auto;
-  min-height:100vh;
-}
-
-header{
-  padding:18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.logo{
-  font-size:24px;
-  font-weight:900;
-  background:linear-gradient(110deg,var(--pink),var(--purple));
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
+.app{max-width:520px;margin:auto;min-height:100vh}
+header{padding:18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:24px;font-weight:900;background:linear-gradient(110deg,var(--pink),var(--purple));-webkit-background-clip:text;color:transparent}
 .logo span{color:var(--pink)}
-
-.round-btn{
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  background:white;
-  box-shadow:0 3px 14px #e9dbe8;
-  font-size:18px;
-}
-
-.page{
-  display:none;
-  padding:8px 16px 20px;
-}
-
+.round-btn{width:40px;height:40px;border-radius:50%;background:white;box-shadow:0 3px 14px #e9dbe8;font-size:18px}
+.page{display:none;padding:8px 16px 20px}
 .page.active{display:block}
-
-.heading{
-  font-size:23px;
-  font-weight:800;
-  margin:8px 0 5px;
-}
-
-.subheading{
-  font-size:13px;
-  color:var(--muted);
-  margin-bottom:17px;
-}
-
-/* DISCOVER */
-
-.card{
-  position:relative;
-  width:100%;
-  height:min(62vh,530px);
-  min-height:390px;
-  border-radius:27px;
-  overflow:hidden;
-  background:linear-gradient(145deg,#ffd5e5,#d9c8ff);
-  box-shadow:0 12px 35px #d9c4d955;
-  touch-action:pan-y;
-  user-select:none;
-  -webkit-user-select:none;
-  transition:transform .25s,opacity .25s;
-}
-
-.card img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  pointer-events:none;
-}
-
-.card:after{
-  content:"";
-  position:absolute;
-  inset:35% 0 0;
-  background:linear-gradient(transparent,rgba(20,10,30,.8));
-  pointer-events:none;
-}
-
-.card-info{
-  position:absolute;
-  bottom:20px;
-  left:20px;
-  right:20px;
-  color:white;
-  z-index:2;
-  pointer-events:none;
-}
-
-.card-name{
-  font-size:29px;
-  font-weight:800;
-}
-
-.card-bio{
-  font-size:13px;
-  margin-top:7px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-
-.swipe-label{
-  position:absolute;
-  top:35px;
-  z-index:4;
-  padding:9px 15px;
-  border:3px solid white;
-  border-radius:10px;
-  font-size:24px;
-  font-weight:900;
-  opacity:0;
-  pointer-events:none;
-}
-
-.swipe-like{
-  left:20px;
-  color:#28d69a;
-  transform:rotate(-15deg);
-}
-
-.swipe-no{
-  right:20px;
-  color:#ff526d;
-  transform:rotate(15deg);
-}
-
-.actions{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:17px;
-  margin:20px 0 12px;
-}
-
-.action{
-  width:58px;
-  height:58px;
-  border-radius:50%;
-  background:white;
-  box-shadow:0 5px 18px #d9c4d9;
-  font-size:25px;
-}
-
-.action.like{
-  background:linear-gradient(135deg,#ff4b88,#ff75a7);
-  color:white;
-  width:67px;
-  height:67px;
-  font-size:29px;
-}
-
-.action.super{color:#8b5cf6}
-.action.no{color:#ff526d}
-
+.heading{font-size:23px;font-weight:800;margin:8px 0 5px}
+.subheading{font-size:13px;color:var(--muted);margin-bottom:17px}
+.card{position:relative;width:100%;height:min(62vh,530px);min-height:390px;border-radius:27px;overflow:hidden;background:linear-gradient(145deg,#ffd5e5,#d9c8ff);box-shadow:0 12px 35px #d9c4d955;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .25s,opacity .25s}
+.card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(20,10,30,.8));pointer-events:none}
+.card-info{position:absolute;bottom:20px;left:20px;right:20px;color:white;z-index:2;pointer-events:none}
+.card-name{font-size:29px;font-weight:800}
+.card-bio{font-size:13px;margin-top:7px;line-height:1.5;overflow-wrap:anywhere}
+.swipe-label{position:absolute;top:35px;z-index:4;padding:9px 15px;border:3px solid white;border-radius:10px;font-size:24px;font-weight:900;opacity:0;pointer-events:none}
+.swipe-like{left:20px;color:#28d69a;transform:rotate(-15deg)}
+.swipe-no{right:20px;color:#ff526d;transform:rotate(15deg)}
+.actions{display:flex;justify-content:center;align-items:center;gap:17px;margin:20px 0 12px}
+.action{width:58px;height:58px;border-radius:50%;background:white;box-shadow:0 5px 18px #d9c4d9;font-size:25px}
+.action.like{background:linear-gradient(135deg,#ff4b88,#ff75a7);color:white;width:67px;height:67px;font-size:29px}
+.action.super{color:#8b5cf6}.action.no{color:#ff526d}
 .discover-empty{display:none}
-
-/* PROFILE */
-
-.profile-top{
-  text-align:center;
-  background:white;
-  padding:25px;
-  border-radius:22px;
-  margin-top:12px;
-}
-
-.avatar-wrap{
-  position:relative;
-  width:110px;
-  height:110px;
-  margin:auto;
-}
-
-.avatar{
-  width:110px;
-  height:110px;
-  border-radius:50%;
-  object-fit:cover;
-  border:4px solid #ffe0ed;
-  background:#f4e6f1;
-}
-
-.photo-edit-btn{
-  position:absolute;
-  right:0;
-  bottom:2px;
-  width:36px;
-  height:36px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#ff4385,#8b5cf6);
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:3px solid white;
-  box-shadow:0 3px 10px #0002;
-}
-
-.photo-edit-btn svg{
-  width:17px;
-  height:17px;
-}
-
+.reward-card{background:#fff;border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 4px 18px #eaddeb55}
+.reward-card p{font-size:12px;color:var(--muted);margin-top:5px}
+.reward-btn{width:100%;margin-top:10px;padding:12px;border-radius:12px;background:#fff0f6;color:#d92f75;font-weight:800}
+.reward-btn:disabled{opacity:.55;cursor:not-allowed}
+.profile-top{text-align:center;background:white;padding:25px;border-radius:22px;margin-top:12px}
+.avatar-wrap{position:relative;width:110px;height:110px;margin:auto}
+.avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #ffe0ed;background:#f4e6f1}
+.photo-edit-btn{position:absolute;right:0;bottom:2px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ff4385,#8b5cf6);color:white;display:flex;align-items:center;justify-content:center;border:3px solid white;box-shadow:0 3px 10px #0002}
+.photo-edit-btn svg{width:17px;height:17px}
 #photoInput{display:none}
-
 .profile-top h2{margin-top:12px}
-
-#profileStatus{
-  color:#999;
-  font-size:13px;
-  margin-top:5px;
-}
-
-.section-card{
-  background:white;
-  border-radius:20px;
-  padding:18px;
-  margin:12px 0;
-  box-shadow:0 4px 20px #eaddeb55;
-}
-
-label{
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  margin-top:15px;
-}
-
-input:not([type=file]),textarea,select{
-  width:100%;
-  padding:14px;
-  border:1px solid #eee0ed;
-  border-radius:12px;
-  margin-top:8px;
-  font-size:14px;
-  background:#fffafd;
-  outline:none;
-  color:var(--text);
-}
-
-input:focus,textarea:focus,select:focus{
-  border-color:var(--pink);
-}
-
-.primary{
-  background:linear-gradient(110deg,var(--pink),var(--purple));
-  color:white;
-  padding:14px 22px;
-  border-radius:14px;
-  font-weight:700;
-  width:100%;
-  margin-top:14px;
-}
-
-.primary:disabled{
-  opacity:.5;
-  cursor:not-allowed;
-}
-
-.upload-progress{
-  display:none;
-  height:6px;
-  border-radius:10px;
-  background:#f1e4ef;
-  overflow:hidden;
-  margin-top:12px;
-}
-
-.upload-progress div{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,var(--pink),var(--purple));
-  transition:width .2s;
-}
-
-/* EMPTY & LIST */
-
-.empty{
-  text-align:center;
-  padding:65px 20px;
-  color:var(--muted);
-}
-
-.empty .emoji{
-  font-size:55px;
-  margin-bottom:15px;
-}
-
-.empty h3{
-  color:var(--text);
-  margin-bottom:8px;
-}
-
-.person-row{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:13px;
-  background:white;
-  border-radius:17px;
-  margin-bottom:11px;
-  box-shadow:0 4px 15px #eaddeb55;
-}
-
-.person-row img{
-  width:62px;
-  height:62px;
-  object-fit:cover;
-  border-radius:50%;
-  background:#f4e6f1;
-}
-
-.person-row-info{
-  flex:1;
-  min-width:0;
-}
-
-.person-row-info h3{
-  font-size:15px;
-  margin-bottom:5px;
-}
-
-.person-row-info p{
-  color:var(--muted);
-  font-size:12px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.row-tag{
-  font-size:11px;
-  color:var(--pink);
-  font-weight:bold;
-  margin-top:5px;
-}
-
-/* NAVIGATION */
-
-.bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  max-width:520px;
-  margin:auto;
-  background:#fff;
-  display:flex;
-  justify-content:space-around;
-  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
-  box-shadow:0 -5px 25px #d8c8d833;
-  z-index:10;
-}
-
-.nav-item{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  background:transparent;
-  color:#aaa;
-  font-size:11px;
-  min-width:55px;
-}
-
+#profileStatus{color:#999;font-size:13px;margin-top:5px}
+.section-card{background:white;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 4px 20px #eaddeb55}
+label{display:block;font-size:13px;font-weight:700;margin-top:15px}
+input:not([type=file]),textarea,select{width:100%;padding:14px;border:1px solid #eee0ed;border-radius:12px;margin-top:8px;font-size:14px;background:#fffafd;outline:none;color:var(--text)}
+input:focus,textarea:focus,select:focus{border-color:var(--pink)}
+.primary{background:linear-gradient(110deg,var(--pink),var(--purple));color:white;padding:14px 22px;border-radius:14px;font-weight:700;width:100%;margin-top:14px}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.upload-progress{display:none;height:6px;border-radius:10px;background:#f1e4ef;overflow:hidden;margin-top:12px}
+.upload-progress div{height:100%;width:0%;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .2s}
+.empty{text-align:center;padding:65px 20px;color:var(--muted)}
+.empty .emoji{font-size:55px;margin-bottom:15px}
+.empty h3{color:var(--text);margin-bottom:8px}
+.person-row{display:flex;align-items:center;gap:13px;padding:13px;background:white;border-radius:17px;margin-bottom:11px;box-shadow:0 4px 15px #eaddeb55}
+.person-row img{width:62px;height:62px;object-fit:cover;border-radius:50%;background:#f4e6f1}
+.person-row-info{flex:1;min-width:0}
+.person-row-info h3{font-size:15px;margin-bottom:5px}
+.person-row-info p{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-tag{font-size:11px;color:var(--pink);font-weight:bold;margin-top:5px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;background:#fff;display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -5px 25px #d8c8d833;z-index:10}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;color:#aaa;font-size:11px;min-width:55px}
 .nav-item .ico{font-size:21px}
-
-.nav-item.active{
-  color:var(--pink);
-  font-weight:800;
-}
-
-.status{
-  font-size:11px;
-  text-align:center;
-  color:#999;
-  padding:10px 15px 15px;
-}
-
-.toast{
-  position:fixed;
-  top:20px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#30243c;
-  color:white;
-  padding:13px 20px;
-  border-radius:30px;
-  font-size:13px;
-  z-index:30;
-  display:none;
-  max-width:90%;
-  text-align:center;
-}
-
-@media(max-height:700px){
-  .card{
-    height:53vh;
-    min-height:350px;
-  }
-}
+.nav-item.active{color:var(--pink);font-weight:800}
+.status{font-size:11px;text-align:center;color:#999;padding:10px 15px 15px}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#30243c;color:white;padding:13px 20px;border-radius:30px;font-size:13px;z-index:30;display:none;max-width:90%;text-align:center}
+@media(max-height:700px){.card{height:53vh;min-height:350px}}
 </style>
 </head>
-
 <body>
-
 <div class="app">
-
 <header>
   <div class="logo">HeartDatings <span>♥</span></div>
   <button class="round-btn" onclick="showPage('profile')">👤</button>
 </header>
 
-<!-- DISCOVER -->
-
 <section class="page active" id="discover">
-
   <div class="heading">Discover ❤️</div>
   <div class="subheading">Swipe right to Like. Swipe left to Pass.</div>
-
   <div class="card" id="profileCard">
-
     <img id="personImage" src="" alt="Profile">
-
     <div class="swipe-label swipe-like" id="likeLabel">LIKE ♥</div>
     <div class="swipe-label swipe-no" id="noLabel">NOPE ✕</div>
-
     <div class="card-info">
       <div class="card-name" id="personName">Loading...</div>
       <div class="card-bio" id="personBio">Finding people for you ❤️</div>
     </div>
-
   </div>
-
   <div class="empty discover-empty" id="discoverEmpty">
-    <div class="emoji">🌸</div>
-    <h3>No more profiles</h3>
+    <div class="emoji">🌸</div><h3>No more profiles</h3>
     <p>Come back later to discover new people.</p>
     <button class="primary" onclick="refreshDiscover()">Refresh Profiles</button>
   </div>
-
   <div class="actions" id="profileActions">
     <button class="action no" onclick="nextProfile('no')">✕</button>
     <button class="action super" onclick="nextProfile('super')">★</button>
     <button class="action like" onclick="nextProfile('like')">♥</button>
   </div>
-
+  <div class="reward-card">
+    <strong>🎁 Get 1 Super Like</strong>
+    <p>Watch a rewarded ad completely to receive one bonus Super Like.</p>
+    <button class="reward-btn" id="rewardAdButton" onclick="watchRewardedAd()">▶ Watch Ad & Get Super Like</button>
+  </div>
 </section>
-
-<!-- LIKES -->
 
 <section class="page" id="likes">
-  <div class="heading">Your Likes 💗</div>
-  <div class="subheading">People you liked.</div>
-  <div id="likesList">
-    <div class="empty">
-      <div class="emoji">💌</div>
-      <h3>No likes yet</h3>
-      <p>Start discovering people.</p>
-    </div>
-  </div>
+  <div class="heading">Your Likes 💗</div><div class="subheading">People you liked.</div>
+  <div id="likesList"><div class="empty"><div class="emoji">💌</div><h3>No likes yet</h3><p>Start discovering people.</p></div></div>
 </section>
-
-<!-- MATCHES -->
-
 <section class="page" id="matches">
-  <div class="heading">Your Matches 💕</div>
-  <div class="subheading">Your special connections.</div>
-  <div id="matchesList">
-    <div class="empty">
-      <div class="emoji">💞</div>
-      <h3>No matches yet</h3>
-      <p>Your matches will appear here.</p>
-    </div>
-  </div>
+  <div class="heading">Your Matches 💕</div><div class="subheading">Your special connections.</div>
+  <div id="matchesList"><div class="empty"><div class="emoji">💞</div><h3>No matches yet</h3><p>Your matches will appear here.</p></div></div>
 </section>
-
-<!-- CHAT -->
-
 <section class="page" id="chat">
-  <div class="heading">Messages 💬</div>
-  <div class="subheading">Chat with your matches.</div>
-  <div class="empty">
-    <div class="emoji">💬</div>
-    <h3>No conversations</h3>
-    <p>Chat feature will be added next.</p>
-  </div>
+  <div class="heading">Messages 💬</div><div class="subheading">Chat with your matches.</div>
+  <div class="empty"><div class="emoji">💬</div><h3>No conversations</h3><p>Chat feature will be added next.</p></div>
 </section>
-
-<!-- PROFILE -->
-
 <section class="page" id="profile">
-
-  <div class="heading">My Profile 👤</div>
-  <div class="subheading">Create and edit your profile.</div>
-
+  <div class="heading">My Profile 👤</div><div class="subheading">Create and edit your profile.</div>
   <div class="profile-top">
-
     <div class="avatar-wrap">
-      <img class="avatar" id="myAvatar"
-        src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300"
-        alt="My profile">
-
-      <button type="button" class="photo-edit-btn"
-        onclick="document.getElementById('photoInput').click()"
-        aria-label="Edit profile photo">
-        <svg viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"/>
-          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
-        </svg>
+      <img class="avatar" id="myAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300" alt="My profile">
+      <button type="button" class="photo-edit-btn" onclick="document.getElementById('photoInput').click()" aria-label="Edit profile photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
       </button>
     </div>
-
-    <input type="file" id="photoInput"
-      accept="image/jpeg,image/png,image/webp"
-      onchange="uploadPhoto()">
-
-    <h2 id="myName">Your Name</h2>
-    <p id="profileStatus">Loading profile...</p>
-
-    <div class="upload-progress" id="uploadProgress">
-      <div id="uploadProgressBar"></div>
-    </div>
+    <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" onchange="uploadPhoto()">
+    <h2 id="myName">Your Name</h2><p id="profileStatus">Loading profile...</p>
+    <div class="upload-progress" id="uploadProgress"><div id="uploadProgressBar"></div></div>
   </div>
-
   <div class="section-card">
-
-    <label>Your Name</label>
-    <input id="nameInput" maxlength="50" placeholder="Enter your name">
-
-    <label>Your Age</label>
-    <input id="ageInput" type="number" min="18" max="120"
-      placeholder="Enter your age">
-
+    <label>Your Name</label><input id="nameInput" maxlength="50" placeholder="Enter your name">
+    <label>Your Age</label><input id="ageInput" type="number" min="18" max="120" placeholder="Enter your age">
     <label>Gender</label>
-    <select id="genderInput">
-      <option value="">Select gender</option>
-      <option value="male">Male</option>
-      <option value="female">Female</option>
-      <option value="other">Other</option>
-    </select>
-
-    <label>About You</label>
-    <textarea id="bioInput" rows="3" maxlength="500"
-      placeholder="Write something about yourself"></textarea>
-
-    <button class="primary" id="saveButton"
-      onclick="saveProfile()" disabled>Connecting...</button>
+    <select id="genderInput"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select>
+    <label>About You</label><textarea id="bioInput" rows="3" maxlength="500" placeholder="Write something about yourself"></textarea>
+    <button class="primary" id="saveButton" onclick="saveProfile()" disabled>Connecting...</button>
   </div>
-
 </section>
 
-<div class="status" id="firebaseStatus">
-  Connecting to HeartDatings...
-</div>
-
+<div class="status" id="firebaseStatus">Connecting to HeartDatings...</div>
 <nav class="bottom-nav">
-
-  <button class="nav-item active" onclick="showPage('discover',this)">
-    <span class="ico">💗</span>Discover
-  </button>
-
-  <button class="nav-item" onclick="showPage('likes',this)">
-    <span class="ico">♡</span>Likes
-  </button>
-
-  <button class="nav-item" onclick="showPage('matches',this)">
-    <span class="ico">💞</span>Matches
-  </button>
-
-  <button class="nav-item" onclick="showPage('chat',this)">
-    <span class="ico">💬</span>Chat
-  </button>
-
-  <button class="nav-item" onclick="showPage('profile',this)">
-    <span class="ico">👤</span>Profile
-  </button>
-
+  <button class="nav-item active" onclick="showPage('discover',this)"><span class="ico">💗</span>Discover</button>
+  <button class="nav-item" onclick="showPage('likes',this)"><span class="ico">♡</span>Likes</button>
+  <button class="nav-item" onclick="showPage('matches',this)"><span class="ico">💞</span>Matches</button>
+  <button class="nav-item" onclick="showPage('chat',this)"><span class="ico">💬</span>Chat</button>
+  <button class="nav-item" onclick="showPage('profile',this)"><span class="ico">👤</span>Profile</button>
 </nav>
-
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
-
 // ==================================
 // TELEGRAM
 // ==================================
-
 const tg = window.Telegram?.WebApp;
-
-if(tg){
-  tg.ready();
-  tg.expand();
-  tg.setHeaderColor('#fff7fb');
-  tg.setBackgroundColor('#fff7fb');
-}
+if(tg){tg.ready();tg.expand();tg.setHeaderColor('#fff7fb');tg.setBackgroundColor('#fff7fb');}
 
 // ==================================
 // FIREBASE CONFIG
 // ==================================
-
 const firebaseConfig = {
   apiKey: "AIzaSyChJ8tohKmBoRi3oR03N6tpgQbrjmTEYjE",
   authDomain: "heartdatings.firebaseapp.com",
@@ -656,936 +183,494 @@ const firebaseConfig = {
 // ==================================
 // CLOUDINARY
 // ==================================
-
 const CLOUDINARY_NAME = "gc9myfef";
 const CLOUDINARY_PRESET = "heartdatings";
+const DEFAULT_PROFILE_IMAGE = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=500";
 
-const DEFAULT_PROFILE_IMAGE =
-  "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=500";
+// ==================================
+// ADSGRAM CONFIGURATION
+// ==================================
+const ADSGRAM_REWARDED_ID = "67664";
+const ADSGRAM_INTERSTITIAL_ID = "int-67665";
+const INTERSTITIAL_EVERY_ACTIONS = 5;
+let rewardedAdController = null;
+let interstitialAdController = null;
+let interstitialActionCount = 0;
+let interstitialBusy = false;
+let rewardedBusy = false;
 
 // ==================================
 // GLOBAL VARIABLES
 // ==================================
-
 let auth = null;
 let db = null;
 let firebaseUser = null;
 let profileReady = false;
 let profilePhotoUrl = "";
-
 let profiles = [];
 let currentProfile = 0;
 let skippedProfiles = new Set();
 let likedProfiles = new Set();
 let busyAction = false;
+let bonusSuperLikes = 0;
+
+// ==================================
+// ADSGRAM INITIALIZATION
+// ==================================
+function initializeAdsGram(){
+  try{
+    if(!window.Adsgram){
+      console.warn("AdsGram SDK not available. Ads will be skipped.");
+      return;
+    }
+    rewardedAdController = window.Adsgram.init({blockId:ADSGRAM_REWARDED_ID});
+    interstitialAdController = window.Adsgram.init({blockId:ADSGRAM_INTERSTITIAL_ID});
+    console.log("AdsGram initialized.");
+  }catch(error){console.error("AdsGram initialization failed:",error);}
+}
+
+// Interstitial is intentionally limited to natural profile-transition breaks.
+// AdsGram advises against showing an interstitial after every user action.
+async function countInterstitialAction(){
+  interstitialActionCount++;
+  if(interstitialActionCount < INTERSTITIAL_EVERY_ACTIONS) return;
+  interstitialActionCount = 0;
+  if(interstitialBusy || !interstitialAdController) return;
+  interstitialBusy = true;
+  try{await interstitialAdController.show();}
+  catch(error){console.warn("Interstitial unavailable:",error);}
+  finally{interstitialBusy = false;}
+}
+
+// Reward: one bonus Super Like is granted only after AdsGram resolves successfully.
+// This is a client-side demo reward; secure production rewards require server verification.
+async function watchRewardedAd(){
+  const button = document.getElementById("rewardAdButton");
+  if(rewardedBusy) return;
+  if(!rewardedAdController){
+    showToast("Rewarded ad is not available right now.");
+    return;
+  }
+  rewardedBusy = true;
+  button.disabled = true;
+  button.textContent = "Loading ad...";
+  try{
+    const result = await rewardedAdController.show();
+    if(result && result.done === true && result.error !== true){
+      bonusSuperLikes++;
+      updateRewardButton();
+      showToast("🎉 1 bonus Super Like added!");
+    }else{
+      showToast("Ad was not completed. No reward added.");
+    }
+  }catch(error){
+    console.warn("Rewarded ad unavailable:",error);
+    showToast("Ad unavailable. Please try again later.");
+  }finally{
+    rewardedBusy = false;
+    updateRewardButton();
+  }
+}
+function updateRewardButton(){
+  const button = document.getElementById("rewardAdButton");
+  if(!button) return;
+  button.disabled = rewardedBusy;
+  button.textContent = rewardedBusy ? "Loading ad..." :
+    (bonusSuperLikes > 0 ? `▶ Watch Ad · ${bonusSuperLikes} bonus Super Like(s)` : "▶ Watch Ad & Get Super Like");
+}
 
 // ==================================
 // FIREBASE INITIALIZATION
 // ==================================
-
 async function initializeFirebase(){
-
   const status = document.getElementById('firebaseStatus');
   const saveButton = document.getElementById('saveButton');
-
   try{
-
-    if(!firebase.apps.length){
-      firebase.initializeApp(firebaseConfig);
-    }
-
+    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     auth = firebase.auth();
     db = firebase.firestore();
-
     await auth.signInAnonymously();
-
     firebaseUser = auth.currentUser;
-
-    if(!firebaseUser){
-      throw new Error("Authentication user not found");
-    }
-
+    if(!firebaseUser) throw new Error("Authentication user not found");
     status.textContent = "❤️ Firebase Connected";
-
     await loadProfile();
-
     profileReady = true;
-
     saveButton.disabled = false;
     saveButton.textContent = "Save Profile";
-
     await loadMyLikes();
     await loadDiscoverProfiles();
-
   }catch(error){
-
     console.error(error);
-
-    status.textContent =
-      "Firebase error: " + (error.code || error.message);
-
+    status.textContent = "Firebase error: " + (error.code || error.message);
     saveButton.disabled = true;
     saveButton.textContent = "Connection failed";
-
-    document.getElementById("personName").textContent =
-      "Connection failed";
-
-    document.getElementById("personBio").textContent =
-      error.code || error.message;
-
+    document.getElementById("personName").textContent = "Connection failed";
+    document.getElementById("personBio").textContent = error.code || error.message;
     showToast("Firebase connection failed");
-
   }
-
 }
 
 // ==================================
 // LOAD OWN PROFILE
 // ==================================
-
 async function loadProfile(){
-
   const docRef = db.collection("profiles").doc(firebaseUser.uid);
   const doc = await docRef.get();
-
   if(doc.exists){
-
     const data = doc.data();
-
     document.getElementById('nameInput').value = data.name || "";
     document.getElementById('ageInput').value = data.age || "";
     document.getElementById('genderInput').value = data.gender || "";
     document.getElementById('bioInput').value = data.bio || "";
-
     profilePhotoUrl = data.photoUrl || "";
-
-    document.getElementById('myName').textContent =
-      data.name || "Your Name";
-
-    if(profilePhotoUrl){
-      document.getElementById('myAvatar').src = profilePhotoUrl;
-    }
-
-    document.getElementById('profileStatus').textContent =
-      "Your profile is saved ❤️";
-
+    bonusSuperLikes = Number.isInteger(data.bonusSuperLikes) ? data.bonusSuperLikes : 0;
+    updateRewardButton();
+    document.getElementById('myName').textContent = data.name || "Your Name";
+    if(profilePhotoUrl) document.getElementById('myAvatar').src = profilePhotoUrl;
+    document.getElementById('profileStatus').textContent = "Your profile is saved ❤️";
   }else{
-
-    document.getElementById('profileStatus').textContent =
-      "Create your first profile";
-
+    document.getElementById('profileStatus').textContent = "Create your first profile";
   }
-
 }
 
 // ==================================
 // CLOUDINARY PHOTO UPLOAD
 // ==================================
-
 async function uploadPhoto(){
-
   const input = document.getElementById('photoInput');
   const file = input.files[0];
-
   if(!file) return;
-
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-    showToast("Only JPG, PNG and WebP are allowed.");
-    input.value = "";
-    return;
+    showToast("Only JPG, PNG and WebP are allowed.");input.value="";return;
   }
-
-  if(file.size > 5 * 1024 * 1024){
-    showToast("Photo must be smaller than 5MB.");
-    input.value = "";
-    return;
-  }
-
+  if(file.size > 5*1024*1024){showToast("Photo must be smaller than 5MB.");input.value="";return;}
   const progress = document.getElementById('uploadProgress');
   const progressBar = document.getElementById('uploadProgressBar');
-
-  progress.style.display = "block";
-  progressBar.style.width = "15%";
-
+  progress.style.display="block";progressBar.style.width="15%";
   try{
-
     const formData = new FormData();
-
     formData.append("file",file);
     formData.append("upload_preset",CLOUDINARY_PRESET);
     formData.append("folder","heartdatings");
-
-    progressBar.style.width = "35%";
-
-    const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${CLOUDINARY_NAME}/image/upload`,
-      {method:"POST",body:formData}
-    );
-
+    progressBar.style.width="35%";
+    const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_NAME}/image/upload`,{method:"POST",body:formData});
     const result = await response.json();
-
-    if(!response.ok){
-      throw new Error(result.error?.message || "Upload failed");
-    }
-
-    if(!result.secure_url){
-      throw new Error("Photo URL not received");
-    }
-
-    profilePhotoUrl = result.secure_url;
-
-    document.getElementById('myAvatar').src = profilePhotoUrl;
-
-    progressBar.style.width = "100%";
-
+    if(!response.ok) throw new Error(result.error?.message || "Upload failed");
+    if(!result.secure_url) throw new Error("Photo URL not received");
+    profilePhotoUrl=result.secure_url;
+    document.getElementById('myAvatar').src=profilePhotoUrl;
+    progressBar.style.width="100%";
     showToast("❤️ Photo uploaded! Now press Save Profile.");
-
-  }catch(error){
-
-    console.error(error);
-    showToast("Upload failed: " + error.message);
-
-  }finally{
-
-    setTimeout(()=>{
-      progress.style.display = "none";
-      progressBar.style.width = "0%";
-    },900);
-
-    input.value = "";
-
-  }
-
+  }catch(error){console.error(error);showToast("Upload failed: "+error.message);}
+  finally{setTimeout(()=>{progress.style.display="none";progressBar.style.width="0%";},900);input.value="";}
 }
 
 // ==================================
 // SAVE PROFILE
 // ==================================
-
 async function saveProfile(){
-
-  if(!profileReady || !firebaseUser || !db){
-    showToast("Please wait for Firebase connection.");
-    return;
-  }
-
-  const name = document.getElementById('nameInput').value.trim();
-  const age = Number(document.getElementById('ageInput').value);
-  const gender = document.getElementById('genderInput').value;
-  const bio = document.getElementById('bioInput').value.trim();
-
-  if(!name || !age || !gender){
-    showToast("Please fill in all required fields.");
-    return;
-  }
-
-  if(!Number.isInteger(age) || age < 18 || age > 120){
-    showToast("Age must be between 18 and 120.");
-    return;
-  }
-
-  if(name.length > 50 || bio.length > 500){
-    showToast("Please shorten your information.");
-    return;
-  }
-
-  const button = document.getElementById('saveButton');
-
-  button.disabled = true;
-  button.textContent = "Saving...";
-
+  if(!profileReady || !firebaseUser || !db){showToast("Please wait for Firebase connection.");return;}
+  const name=document.getElementById('nameInput').value.trim();
+  const age=Number(document.getElementById('ageInput').value);
+  const gender=document.getElementById('genderInput').value;
+  const bio=document.getElementById('bioInput').value.trim();
+  if(!name || !age || !gender){showToast("Please fill in all required fields.");return;}
+  if(!Number.isInteger(age)||age<18||age>120){showToast("Age must be between 18 and 120.");return;}
+  if(name.length>50||bio.length>500){showToast("Please shorten your information.");return;}
+  const button=document.getElementById('saveButton');
+  button.disabled=true;button.textContent="Saving...";
   try{
-
-    const docRef = db.collection("profiles").doc(firebaseUser.uid);
-    const existing = await docRef.get();
-
-    const profileData = {
-      name,
-      age,
-      gender,
-      bio,
-      photoUrl:profilePhotoUrl,
-      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-    };
-
-    if(!existing.exists){
-      profileData.createdAt =
-        firebase.firestore.FieldValue.serverTimestamp();
-    }
-
+    const docRef=db.collection("profiles").doc(firebaseUser.uid);
+    const existing=await docRef.get();
+    const profileData={name,age,gender,bio,photoUrl:profilePhotoUrl,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    if(!existing.exists) profileData.createdAt=firebase.firestore.FieldValue.serverTimestamp();
     await docRef.set(profileData,{merge:true});
-
-    document.getElementById('myName').textContent = name;
-
-    document.getElementById('profileStatus').textContent =
-      "Your profile is saved ❤️";
-
+    document.getElementById('myName').textContent=name;
+    document.getElementById('profileStatus').textContent="Your profile is saved ❤️";
     showToast("❤️ Profile saved successfully!");
-
     await loadDiscoverProfiles();
-
-  }catch(error){
-
-    console.error(error);
-    showToast("Save failed: " + (error.code || error.message));
-
-  }finally{
-
-    button.disabled = false;
-    button.textContent = "Save Profile";
-
-  }
-
+  }catch(error){console.error(error);showToast("Save failed: "+(error.code||error.message));}
+  finally{button.disabled=false;button.textContent="Save Profile";}
 }
 
 // ==================================
 // LOAD MY LIKES
 // ==================================
-
 async function loadMyLikes(){
-
   likedProfiles.clear();
-
-  const snapshot = await db.collection("likes")
-    .where("fromUid","==",firebaseUser.uid)
-    .get();
-
-  snapshot.forEach(doc=>{
-    const data = doc.data();
-    if(data.toUid){
-      likedProfiles.add(data.toUid);
-    }
-  });
-
+  const snapshot=await db.collection("likes").where("fromUid","==",firebaseUser.uid).get();
+  snapshot.forEach(doc=>{const data=doc.data();if(data.toUid)likedProfiles.add(data.toUid);});
 }
 
 // ==================================
 // LOAD DISCOVER PROFILES
 // ==================================
-
 async function loadDiscoverProfiles(){
-
-  const card = document.getElementById("profileCard");
-  const actions = document.getElementById("profileActions");
-  const empty = document.getElementById("discoverEmpty");
-
-  card.style.display = "block";
-  actions.style.display = "none";
-  empty.style.display = "none";
-
-  document.getElementById("personName").textContent = "Loading...";
-  document.getElementById("personBio").textContent =
-    "Finding people for you ❤️";
-
+  const card=document.getElementById("profileCard");
+  const actions=document.getElementById("profileActions");
+  const empty=document.getElementById("discoverEmpty");
+  card.style.display="block";actions.style.display="none";empty.style.display="none";
+  document.getElementById("personName").textContent="Loading...";
+  document.getElementById("personBio").textContent="Finding people for you ❤️";
   try{
-
-    // Refresh saved likes before loading profiles
     await loadMyLikes();
-
-    const snapshot = await db.collection("profiles").get();
-
-    profiles = [];
-
+    const snapshot=await db.collection("profiles").get();
+    profiles=[];
     snapshot.forEach(doc=>{
-
-      if(doc.id === firebaseUser.uid) return;
-
-      const data = doc.data();
-
-      if(
-        typeof data.name !== "string" ||
-        !data.name.trim() ||
-        !Number.isInteger(data.age) ||
-        data.age < 18 ||
-        data.age > 120 ||
-        !["male","female","other"].includes(data.gender)
-      ){
-        return;
-      }
-
-      if(data.isActive === false) return;
-
-      // Previously liked profiles are not shown again
-      if(likedProfiles.has(doc.id)) return;
-
-      // Previously passed profiles stay hidden this session
-      if(skippedProfiles.has(doc.id)) return;
-
-      profiles.push({
-        id:doc.id,
-        name:data.name,
-        age:data.age,
-        gender:data.gender,
-        bio:typeof data.bio === "string" ? data.bio : "",
-        image:typeof data.photoUrl === "string" && data.photoUrl
-          ? data.photoUrl
-          : DEFAULT_PROFILE_IMAGE
-      });
-
+      if(doc.id===firebaseUser.uid) return;
+      const data=doc.data();
+      if(typeof data.name!=="string"||!data.name.trim()||!Number.isInteger(data.age)||data.age<18||data.age>120||!["male","female","other"].includes(data.gender)) return;
+      if(data.isActive===false) return;
+      if(likedProfiles.has(doc.id)||skippedProfiles.has(doc.id)) return;
+      profiles.push({id:doc.id,name:data.name,age:data.age,gender:data.gender,bio:typeof data.bio==="string"?data.bio:"",image:typeof data.photoUrl==="string"&&data.photoUrl?data.photoUrl:DEFAULT_PROFILE_IMAGE});
     });
-
-    currentProfile = 0;
-    renderProfile();
-
+    currentProfile=0;renderProfile();
   }catch(error){
-
     console.error("Discover error:",error);
-
-    card.style.display = "block";
-    actions.style.display = "none";
-    empty.style.display = "none";
-
-    document.getElementById("personName").textContent =
-      "Unable to load profiles";
-
-    document.getElementById("personBio").textContent =
-      error.code || error.message;
-
+    card.style.display="block";actions.style.display="none";empty.style.display="none";
+    document.getElementById("personName").textContent="Unable to load profiles";
+    document.getElementById("personBio").textContent=error.code||error.message;
     showToast("Could not load profiles.");
-
   }
-
 }
 
 // ==================================
 // RENDER PROFILE
 // ==================================
-
 function renderProfile(){
-
-  const card = document.getElementById("profileCard");
-  const actions = document.getElementById("profileActions");
-  const empty = document.getElementById("discoverEmpty");
-
-  card.style.transform = "translateX(0) rotate(0)";
-  card.style.opacity = "1";
-
-  document.getElementById("likeLabel").style.opacity = "0";
-  document.getElementById("noLabel").style.opacity = "0";
-
-  if(currentProfile >= profiles.length){
-
-    card.style.display = "none";
-    actions.style.display = "none";
-    empty.style.display = "block";
-
-    return;
-  }
-
-  empty.style.display = "none";
-  card.style.display = "block";
-  actions.style.display = "flex";
-
-  const p = profiles[currentProfile];
-  const image = document.getElementById("personImage");
-
-  image.onerror = function(){
-    this.onerror = null;
-    this.src = DEFAULT_PROFILE_IMAGE;
-  };
-
-  image.src = p.image;
-
-  document.getElementById("personName").textContent =
-    `${p.name}, ${p.age}`;
-
-  document.getElementById("personBio").textContent =
-    p.bio || "Let's get to know each other ❤️";
-
+  const card=document.getElementById("profileCard");
+  const actions=document.getElementById("profileActions");
+  const empty=document.getElementById("discoverEmpty");
+  card.style.transform="translateX(0) rotate(0)";card.style.opacity="1";
+  document.getElementById("likeLabel").style.opacity="0";
+  document.getElementById("noLabel").style.opacity="0";
+  if(currentProfile>=profiles.length){card.style.display="none";actions.style.display="none";empty.style.display="block";return;}
+  empty.style.display="none";card.style.display="block";actions.style.display="flex";
+  const p=profiles[currentProfile];
+  const image=document.getElementById("personImage");
+  image.onerror=function(){this.onerror=null;this.src=DEFAULT_PROFILE_IMAGE;};
+  image.src=p.image;
+  document.getElementById("personName").textContent=`${p.name}, ${p.age}`;
+  document.getElementById("personBio").textContent=p.bio||"Let's get to know each other ❤️";
 }
 
 // ==================================
 // LIKE / SUPER LIKE SAVE
 // ==================================
-
-async function saveLike(target, type){
-
-  const likeId = firebaseUser.uid + "_" + target.id;
-  const likeRef = db.collection("likes").doc(likeId);
-
-  // Prevent duplicate likes
-  const existing = await likeRef.get();
-
-  if(existing.exists){
-    likedProfiles.add(target.id);
-    return false;
-  }
-
-  await likeRef.set({
-    fromUid:firebaseUser.uid,
-    toUid:target.id,
-    type:type,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-
+async function saveLike(target,type){
+  const likeId=firebaseUser.uid+"_"+target.id;
+  const likeRef=db.collection("likes").doc(likeId);
+  const existing=await likeRef.get();
+  if(existing.exists){likedProfiles.add(target.id);return false;}
+  await likeRef.set({fromUid:firebaseUser.uid,toUid:target.id,type:type,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   likedProfiles.add(target.id);
-
   return true;
-
 }
 
 // ==================================
 // CHECK MUTUAL MATCH
 // ==================================
-
 async function checkMutualMatch(target){
-
-  const snapshot = await db.collection("likes")
-    .where("fromUid","==",target.id)
-    .where("toUid","==",firebaseUser.uid)
-    .get();
-
+  const snapshot=await db.collection("likes").where("fromUid","==",target.id).where("toUid","==",firebaseUser.uid).get();
   return !snapshot.empty;
-
 }
 
 // ==================================
 // NEXT PROFILE
 // ==================================
-
 async function nextProfile(action){
-
-  if(busyAction || currentProfile >= profiles.length) return;
-
-  busyAction = true;
-
-  const p = profiles[currentProfile];
-
+  if(busyAction||currentProfile>=profiles.length) return;
+  busyAction=true;
+  const p=profiles[currentProfile];
   try{
-
-    if(action === "like" || action === "super"){
-
-      const saved = await saveLike(
-        p,
-        action === "super" ? "super" : "like"
-      );
-
-      if(!saved){
-        showToast("You already liked this profile.");
+    if(action==="like"||action==="super"){
+      if(action==="super" && bonusSuperLikes>0){
+        // Consume one rewarded Super Like only after the Like is saved successfully.
+        const saved=await saveLike(p,"super");
+        if(saved){
+          bonusSuperLikes--;
+          await db.collection("profiles").doc(firebaseUser.uid).set({bonusSuperLikes:bonusSuperLikes},{merge:true});
+          showToast("⭐ Bonus Super Like sent!");
+          const matched=await checkMutualMatch(p);
+          if(matched){showToast("💕 It's a Match! You both liked each other.");await loadMatches();}
+        }else{showToast("You already liked this profile.");}
       }else{
-
-        showToast(
-          action === "super"
-            ? "⭐ Super Like sent!"
-            : "❤️ Like sent!"
-        );
-
-        const matched = await checkMutualMatch(p);
-
-        if(matched){
-
-          showToast("💕 It's a Match! You both liked each other.");
-
-          await loadMatches();
-
+        const saved=await saveLike(p,action==="super"?"super":"like");
+        if(!saved){showToast("You already liked this profile.");}
+        else{
+          showToast(action==="super"?"⭐ Super Like sent!":"❤️ Like sent!");
+          const matched=await checkMutualMatch(p);
+          if(matched){showToast("💕 It's a Match! You both liked each other.");await loadMatches();}
         }
-
       }
-
-    }else{
-
-      showToast("Profile skipped");
-
-    }
-
+    }else{showToast("Profile skipped");}
     skippedProfiles.add(p.id);
-
     currentProfile++;
     renderProfile();
-
+    await countInterstitialAction();
   }catch(error){
-
     console.error("Like error:",error);
-
-    showToast(
-      "Action failed: " + (error.code || error.message)
-    );
-
-  }finally{
-
-    busyAction = false;
-
-  }
-
+    showToast("Action failed: "+(error.code||error.message));
+  }finally{busyAction=false;}
 }
 
 // ==================================
 // SWIPE GESTURE
 // ==================================
-
-const swipeCard = document.getElementById("profileCard");
-
-let startX = 0;
-let startY = 0;
-let currentX = 0;
-let dragging = false;
-
+const swipeCard=document.getElementById("profileCard");
+let startX=0,startY=0,currentX=0,dragging=false;
 swipeCard.addEventListener("pointerdown",function(e){
-
   if(e.target.closest("button")) return;
-
-  startX = e.clientX;
-  startY = e.clientY;
-  currentX = 0;
-  dragging = true;
-
-  swipeCard.style.transition = "none";
-
+  startX=e.clientX;startY=e.clientY;currentX=0;dragging=true;
+  swipeCard.style.transition="none";
 });
-
 swipeCard.addEventListener("pointermove",function(e){
-
   if(!dragging) return;
-
-  currentX = e.clientX - startX;
-  const currentY = e.clientY - startY;
-
-  if(Math.abs(currentY) > Math.abs(currentX) && Math.abs(currentX) < 15){
-    return;
-  }
-
-  const rotation = currentX / 18;
-
-  swipeCard.style.transform =
-    `translateX(${currentX}px) rotate(${rotation}deg)`;
-
-  if(currentX > 30){
-
-    document.getElementById("likeLabel").style.opacity =
-      Math.min(currentX / 100,1);
-
-    document.getElementById("noLabel").style.opacity = "0";
-
-  }else if(currentX < -30){
-
-    document.getElementById("noLabel").style.opacity =
-      Math.min(Math.abs(currentX) / 100,1);
-
-    document.getElementById("likeLabel").style.opacity = "0";
-
+  currentX=e.clientX-startX;
+  const currentY=e.clientY-startY;
+  if(Math.abs(currentY)>Math.abs(currentX)&&Math.abs(currentX)<15) return;
+  const rotation=currentX/18;
+  swipeCard.style.transform=`translateX(${currentX}px) rotate(${rotation}deg)`;
+  if(currentX>30){
+    document.getElementById("likeLabel").style.opacity=Math.min(currentX/100,1);
+    document.getElementById("noLabel").style.opacity="0";
+  }else if(currentX<-30){
+    document.getElementById("noLabel").style.opacity=Math.min(Math.abs(currentX)/100,1);
+    document.getElementById("likeLabel").style.opacity="0";
   }else{
-
-    document.getElementById("likeLabel").style.opacity = "0";
-    document.getElementById("noLabel").style.opacity = "0";
-
+    document.getElementById("likeLabel").style.opacity="0";
+    document.getElementById("noLabel").style.opacity="0";
   }
-
 });
-
 function finishSwipe(){
-
   if(!dragging) return;
-
-  dragging = false;
-
-  const distance = currentX;
-
-  swipeCard.style.transition =
-    "transform .25s ease, opacity .25s ease";
-
-  if(distance > 100){
-
-    swipeCard.style.transform = "translateX(130%) rotate(20deg)";
-    swipeCard.style.opacity = "0.3";
-
+  dragging=false;
+  const distance=currentX;
+  swipeCard.style.transition="transform .25s ease, opacity .25s ease";
+  if(distance>100){
+    swipeCard.style.transform="translateX(130%) rotate(20deg)";swipeCard.style.opacity="0.3";
     setTimeout(()=>nextProfile("like"),120);
-
-  }else if(distance < -100){
-
-    swipeCard.style.transform = "translateX(-130%) rotate(-20deg)";
-    swipeCard.style.opacity = "0.3";
-
+  }else if(distance<-100){
+    swipeCard.style.transform="translateX(-130%) rotate(-20deg)";swipeCard.style.opacity="0.3";
     setTimeout(()=>nextProfile("no"),120);
-
   }else{
-
-    swipeCard.style.transform = "translateX(0) rotate(0)";
-    swipeCard.style.opacity = "1";
-
-    document.getElementById("likeLabel").style.opacity = "0";
-    document.getElementById("noLabel").style.opacity = "0";
-
+    swipeCard.style.transform="translateX(0) rotate(0)";swipeCard.style.opacity="1";
+    document.getElementById("likeLabel").style.opacity="0";
+    document.getElementById("noLabel").style.opacity="0";
   }
-
-  currentX = 0;
-
+  currentX=0;
 }
-
 swipeCard.addEventListener("pointerup",finishSwipe);
 swipeCard.addEventListener("pointercancel",finishSwipe);
 
 // ==================================
 // REFRESH DISCOVER
 // ==================================
-
-async function refreshDiscover(){
-
-  skippedProfiles.clear();
-
-  await loadDiscoverProfiles();
-
-}
+async function refreshDiscover(){skippedProfiles.clear();await loadDiscoverProfiles();}
 
 // ==================================
 // LOAD LIKES PAGE
 // ==================================
-
 async function loadLikes(){
-
-  const container = document.getElementById("likesList");
-
-  container.innerHTML = "";
-
+  const container=document.getElementById("likesList");container.innerHTML="";
   try{
-
-    const snapshot = await db.collection("likes")
-      .where("fromUid","==",firebaseUser.uid)
-      .get();
-
+    const snapshot=await db.collection("likes").where("fromUid","==",firebaseUser.uid).get();
     if(snapshot.empty){
-
-      container.innerHTML = `
-        <div class="empty">
-          <div class="emoji">💌</div>
-          <h3>No likes yet</h3>
-          <p>Start discovering people.</p>
-        </div>`;
-      return;
+      container.innerHTML=`<div class="empty"><div class="emoji">💌</div><h3>No likes yet</h3><p>Start discovering people.</p></div>`;return;
     }
-
     for(const doc of snapshot.docs){
-
-      const like = doc.data();
-
-      const profileDoc = await db.collection("profiles")
-        .doc(like.toUid).get();
-
+      const like=doc.data();
+      const profileDoc=await db.collection("profiles").doc(like.toUid).get();
       if(!profileDoc.exists) continue;
-
-      const p = profileDoc.data();
-
-      addPersonRow(
-        container,
-        p,
-        like.type === "super" ? "⭐ Super Like" : "❤️ Liked"
-      );
-
+      addPersonRow(container,profileDoc.data(),like.type==="super"?"⭐ Super Like":"❤️ Liked");
     }
-
-    if(!container.children.length){
-      container.innerHTML = `
-        <div class="empty">
-          <div class="emoji">💌</div>
-          <h3>No likes yet</h3>
-        </div>`;
-    }
-
+    if(!container.children.length) container.innerHTML=`<div class="empty"><div class="emoji">💌</div><h3>No likes yet</h3></div>`;
   }catch(error){
-
     console.error(error);
-
-    container.innerHTML = `
-      <div class="empty">
-        <h3>Unable to load likes</h3>
-        <p>${escapeHTML(error.code || error.message)}</p>
-      </div>`;
-
+    container.innerHTML=`<div class="empty"><h3>Unable to load likes</h3><p>${escapeHTML(error.code||error.message)}</p></div>`;
   }
-
 }
 
 // ==================================
 // LOAD MATCHES PAGE
 // ==================================
-
 async function loadMatches(){
-
-  const container = document.getElementById("matchesList");
-
-  container.innerHTML = "";
-
+  const container=document.getElementById("matchesList");container.innerHTML="";
   try{
-
-    const myLikes = await db.collection("likes")
-      .where("fromUid","==",firebaseUser.uid)
-      .get();
-
-    let matchCount = 0;
-
+    const myLikes=await db.collection("likes").where("fromUid","==",firebaseUser.uid).get();
+    let matchCount=0;
     for(const doc of myLikes.docs){
-
-      const like = doc.data();
-
-      const reciprocal = await db.collection("likes")
-        .where("fromUid","==",like.toUid)
-        .where("toUid","==",firebaseUser.uid)
-        .get();
-
+      const like=doc.data();
+      const reciprocal=await db.collection("likes").where("fromUid","==",like.toUid).where("toUid","==",firebaseUser.uid).get();
       if(reciprocal.empty) continue;
-
-      const profileDoc = await db.collection("profiles")
-        .doc(like.toUid).get();
-
+      const profileDoc=await db.collection("profiles").doc(like.toUid).get();
       if(!profileDoc.exists) continue;
-
-      addPersonRow(container,profileDoc.data(),"💕 It's a Match!");
-
-      matchCount++;
-
+      addPersonRow(container,profileDoc.data(),"💕 It's a Match!");matchCount++;
     }
-
-    if(matchCount === 0){
-
-      container.innerHTML = `
-        <div class="empty">
-          <div class="emoji">💞</div>
-          <h3>No matches yet</h3>
-          <p>When someone likes you back, you'll find them here.</p>
-        </div>`;
-
-    }
-
+    if(matchCount===0) container.innerHTML=`<div class="empty"><div class="emoji">💞</div><h3>No matches yet</h3><p>When someone likes you back, you'll find them here.</p></div>`;
   }catch(error){
-
     console.error(error);
-
-    container.innerHTML = `
-      <div class="empty">
-        <h3>Unable to load matches</h3>
-        <p>${escapeHTML(error.code || error.message)}</p>
-      </div>`;
-
+    container.innerHTML=`<div class="empty"><h3>Unable to load matches</h3><p>${escapeHTML(error.code||error.message)}</p></div>`;
   }
-
 }
 
 // ==================================
 // PERSON ROW
 // ==================================
-
 function addPersonRow(container,p,tag){
-
-  const row = document.createElement("div");
-  row.className = "person-row";
-
-  const img = document.createElement("img");
-  img.src = p.photoUrl || DEFAULT_PROFILE_IMAGE;
-  img.onerror = function(){
-    this.onerror = null;
-    this.src = DEFAULT_PROFILE_IMAGE;
-  };
-
-  const info = document.createElement("div");
-  info.className = "person-row-info";
-
-  const name = document.createElement("h3");
-  name.textContent = `${p.name || "User"}, ${p.age || ""}`;
-
-  const bio = document.createElement("p");
-  bio.textContent = p.bio || "Let's get to know each other ❤️";
-
-  const label = document.createElement("div");
-  label.className = "row-tag";
-  label.textContent = tag;
-
-  info.append(name,bio,label);
-  row.append(img,info);
-  container.appendChild(row);
-
+  const row=document.createElement("div");row.className="person-row";
+  const img=document.createElement("img");img.src=p.photoUrl||DEFAULT_PROFILE_IMAGE;
+  img.onerror=function(){this.onerror=null;this.src=DEFAULT_PROFILE_IMAGE;};
+  const info=document.createElement("div");info.className="person-row-info";
+  const name=document.createElement("h3");name.textContent=`${p.name||"User"}, ${p.age||""}`;
+  const bio=document.createElement("p");bio.textContent=p.bio||"Let's get to know each other ❤️";
+  const label=document.createElement("div");label.className="row-tag";label.textContent=tag;
+  info.append(name,bio,label);row.append(img,info);container.appendChild(row);
 }
 
 // ==================================
 // SAFE HTML TEXT
 // ==================================
-
 function escapeHTML(value){
-
   return String(value).replace(/[&<>"']/g,function(char){
-    return {
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    }[char];
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char];
   });
-
 }
 
 // ==================================
 // PAGE NAVIGATION
 // ==================================
-
 function showPage(page,button){
-
-  document.querySelectorAll('.page').forEach(p=>{
-    p.classList.remove('active');
-  });
-
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(page).classList.add('active');
-
-  document.querySelectorAll('.nav-item').forEach(n=>{
-    n.classList.remove('active');
-  });
-
-  if(button){
-
-    button.classList.add('active');
-
-  }else{
-
-    const nav = [...document.querySelectorAll('.nav-item')];
-
-    const index = [
-      'discover','likes','matches','chat','profile'
-    ].indexOf(page);
-
-    if(nav[index]){
-      nav[index].classList.add('active');
-    }
-
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(button){button.classList.add('active');}
+  else{
+    const nav=[...document.querySelectorAll('.nav-item')];
+    const index=['discover','likes','matches','chat','profile'].indexOf(page);
+    if(nav[index]) nav[index].classList.add('active');
   }
-
-  if(page === "likes" && profileReady){
-    loadLikes();
-  }
-
-  if(page === "matches" && profileReady){
-    loadMatches();
-  }
-
+  if(page==="likes"&&profileReady) loadLikes();
+  if(page==="matches"&&profileReady) loadMatches();
   window.scrollTo({top:0,behavior:'smooth'});
-
 }
 
 // ==================================
 // TOAST
 // ==================================
-
 let toastTimer;
-
 function showToast(message){
-
-  const toast = document.getElementById('toast');
-
-  toast.textContent = message;
-  toast.style.display = "block";
-
+  const toast=document.getElementById('toast');
+  toast.textContent=message;toast.style.display="block";
   clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(()=>{
-    toast.style.display = "none";
-  },2800);
-
+  toastTimer=setTimeout(()=>{toast.style.display="none";},2800);
 }
 
 // ==================================
 // START APP
 // ==================================
-
+initializeAdsGram();
 initializeFirebase();
-
 </script>
-
 </body>
 </html>
