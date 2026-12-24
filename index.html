@@ -169,8 +169,8 @@ nav .badge{right:18%;top:2px}
 <section class="page" id="reward">
   <h1>Reward 🎁</h1><div class="sub">Complete tasks and boost your profile.</div>
   <div class="points">Your points<strong id="points">0</strong></div>
-  <div class="box reward"><div><b>▶️ Task 1</b>+1 point</div><button class="pill solid task" onclick="doTask(1)">Start</button></div>
-  <div class="box reward"><div><b>▶️ Task 2</b>+1 point</div><button class="pill solid task" onclick="doTask(2)">Start</button></div>
+  <div class="box reward"><div><b>▶️ Task 1</b>+1 point · <span id="task1Count">0 / 30</span></div><button class="pill solid task" id="task1Btn" onclick="doTask(1)">Start</button></div>
+  <div class="box reward"><div><b>▶️ Task 2</b>+1 point · <span id="task2Count">0 / 100</span></div><button class="pill solid task" id="task2Btn" onclick="doTask(2)">Start</button></div>
   <div class="box boost"><em>🚀</em><b>Profile Boost</b><p>Be shown first for 30 minutes.</p><button class="primary" id="boostBtn" onclick="boost()">Boost · 20 points</button></div>
 </section>
 
@@ -230,7 +230,7 @@ nav .badge{right:18%;top:2px}
 const firebaseConfig={apiKey:"AIzaSyChJ8tohKmBoRi3oR03N6tpgQbrjmTEYjE",authDomain:"heartdatings.firebaseapp.com",projectId:"heartdatings",storageBucket:"heartdatings.firebasestorage.app",messagingSenderId:"1026854186781",appId:"1:1026854186781:web:3a34d102241553e513fbf4",measurementId:"G-BD3JLZWMYT"};
 const CLOUDINARY_NAME="gc9myfef", CLOUDINARY_PRESET="heartdatings";
 const AD_REWARD_ID="67664", AD_INTER_ID="int-67665", AD_EVERY=5;
-const MONETAG_FN='show_12562770', BOOST_COST=20, BOOST_MS=30*60*1000, APP_LINK='https://t.me/heartdatings_bot';
+const MONETAG_FN='show_12562770', BOOST_COST=20, BOOST_MS=30*60*1000, TASK_LIMIT={1:30,2:100}, COOLDOWN=3000, APP_LINK='https://t.me/heartdatings_bot';
 const DEFAULT_IMG="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f4d9ea"/><circle cx="50" cy="40" r="17" fill="#c99ac0"/><path d="M18 92c3-24 17-32 32-32s29 8 32 32z" fill="#c99ac0"/></svg>');
 const INTERESTS=["Music","Movies","Travel","Food","Gaming","Cricket","Football","Books","Photography","Fitness","Coding","Art"];
 
@@ -243,7 +243,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('hd_'+(tgUser?.
 let db,uid,me={},ready=false,busy=false;
 let queue=[],history=[],liked=new Set(),passed=new Set(),blocked=new Set(store.get('blocked',[]));
 let filters=store.get('filters',{gender:"",min:18,max:120});
-let picked=[],tab='in',swipes=0,rewardAd,interAd,adBusy=false,boosting=false,toastTimer;
+let picked=[],tab='in',swipes=0,rewardAd,interAd,adBusy=false,boosting=false,coolUntil=0,toastTimer;
 
 const now=()=>firebase.firestore.FieldValue.serverTimestamp();
 const myRef=()=>db.collection('profiles').doc(uid);
@@ -541,32 +541,43 @@ async function maybeInterstitial(){
 /* ---------- reward: tasks and profile boost ---------- */
 const isBoosted=p=>Number(p.boostUntil)>Date.now();
 const points=()=>Number.isInteger(me.points)?me.points:0;
+const done=n=>me.taskDay===today()?(me['task'+n+'Count']||0):0;  // resets every day
 function updateReward(){
   $('points').textContent=points();
+  const wait=Math.ceil((coolUntil-Date.now())/1000);
+  for(const n of [1,2]){
+    const full=done(n)>=TASK_LIMIT[n],b=$('task'+n+'Btn');
+    $('task'+n+'Count').textContent=`${done(n)} / ${TASK_LIMIT[n]}`;
+    b.textContent=full?'Done':wait>0?`${wait}s`:'Start';
+    b.disabled=full||wait>0||adBusy;
+  }
   const left=Math.max(0,Math.ceil(((Number(me.boostUntil)||0)-Date.now())/1000));
   $('boostBtn').disabled=left>0||boosting;
   $('boostBtn').textContent=left?`Boost active · ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:`Boost · ${BOOST_COST} points`;
 }
-setInterval(()=>{if(ready)updateReward()},1000);
+setInterval(()=>{if(ready)updateReward()},250);
 
 async function doTask(n){
-  if(adBusy)return;
+  if(adBusy||Date.now()<coolUntil||done(n)>=TASK_LIMIT[n])return;
   if(!ready||!me.name)return toast('Please wait a moment.');
   if(n===1?!rewardAd:!monetagReady())return toast('Task is not available right now.');
-  adBusy=true;document.querySelectorAll('.task').forEach(b=>b.disabled=true);
-  let done=false;
+  adBusy=true;updateReward();
+  let watched=false;
   try{
-    if(n===1){const r=await rewardAd.show();done=!!(r?.done&&!r.error)}
-    else{await window[MONETAG_FN]();done=true}
-    if(!done) toast('Task was not completed.');
+    if(n===1){const r=await rewardAd.show();watched=!!(r?.done&&!r.error)}
+    else{await window[MONETAG_FN]();watched=true}
+    if(!watched) toast('Task was not completed.');
   }catch(e){console.warn(e);toast('Task unavailable. Try later.')}
-  if(done){
+  if(watched){
+    coolUntil=Date.now()+COOLDOWN;
+    const day={taskDay:today(),task1Count:done(1),task2Count:done(2)};
+    day['task'+n+'Count']++;
     try{
-      await myRef().set({points:firebase.firestore.FieldValue.increment(1)},{merge:true});
-      me.points=points()+1;updateReward();toast('+1 point 🎉');
+      await myRef().set({...day,points:firebase.firestore.FieldValue.increment(1)},{merge:true});
+      Object.assign(me,day,{points:points()+1});toast('+1 point 🎉');
     }catch(e){console.error(e);toast('Point not saved: '+(e.code||e.message))}
   }
-  adBusy=false;document.querySelectorAll('.task').forEach(b=>b.disabled=false);
+  adBusy=false;updateReward();
 }
 
 async function boost(){
