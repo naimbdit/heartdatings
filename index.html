@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff5f8">
+<meta name="theme-color" content="#ffe8f1">
 <title>HeartDatings</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
@@ -14,8 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--rose:#ff3d77;--coral:#ff7a59;--violet:#7c4dff;--ink:#24122f;--muted:#8d7f99;--bg:#fff5f8;--card:#fff;--grad:linear-gradient(135deg,var(--rose),var(--coral));--shadow:0 8px 28px rgba(122,40,100,.10)}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom));background:radial-gradient(420px 260px at 0 0,#ffdbe8,transparent),radial-gradient(380px 280px at 100% 12%,#e9defc,transparent),var(--bg);background-attachment:fixed}
+:root{--rose:#ff3d77;--coral:#ff6fae;--violet:#e0218a;--ink:#24122f;--muted:#8d7f99;--bg:#ffe8f1;--card:#fff;--grad:linear-gradient(135deg,var(--rose),var(--coral));--shadow:0 8px 28px rgba(122,40,100,.10)}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom));background:radial-gradient(420px 260px at 0 0,#ffc2da,transparent),radial-gradient(380px 280px at 100% 12%,#ffc9e2,transparent),var(--bg);background-attachment:fixed}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 button:active{transform:scale(.95)}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -34,7 +34,7 @@ h1{font-size:23px;letter-spacing:-.6px;margin:6px 0 2px}
 .ring{--p:0;flex:none;width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--rose) calc(var(--p)*1%),#f4e3ec 0);display:grid;place-items:center}
 .ring span{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:10px;font-weight:800}
 .stage{position:relative;height:min(49vh,500px);min-height:300px}
-.card{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#ffd2e2,#dccbff);box-shadow:0 18px 40px rgba(122,40,100,.22);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#ffd2e2,#ffa9cf);box-shadow:0 18px 40px rgba(122,40,100,.22);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .card img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .card:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(30,6,36,.88))}
 .info{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:#fff}
@@ -52,7 +52,6 @@ h1{font-size:23px;letter-spacing:-.6px;margin:6px 0 2px}
 #likeStamp{left:20px;color:#2ee6a6;transform:rotate(-14deg)}
 #nopeStamp{right:64px;color:#ff5c73;transform:rotate(14deg)}
 .ic{width:1em;height:1em;display:inline-block;vertical-align:middle}
-.demo-tag{display:none;position:absolute;top:56px;left:16px;z-index:2;padding:5px 11px;border-radius:20px;background:#ffd45c;color:#24122f;font-size:11px;font-weight:800}
 .actions{display:flex;justify-content:center;align-items:center;gap:16px;margin:16px 0 6px}
 .act{width:54px;height:54px;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:22px;position:relative}
 .act.big{width:68px;height:68px;font-size:30px;background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(255,61,119,.4)}
@@ -93,10 +92,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose)}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
 .picks button{padding:8px 13px;border-radius:20px;background:#f8eef4;font-size:12px;font-weight:700}
 .picks button.on{background:var(--grad);color:#fff}
-nav{position:fixed;z-index:10;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:456px;margin:auto;display:flex;padding:7px;border-radius:24px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(80,20,80,.18)}
+nav{position:fixed;z-index:10;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:456px;margin:auto;display:flex;padding:7px;border-radius:24px;background:rgba(255,240,247,.95);backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(80,20,80,.18)}
 nav button{position:relative;flex:1;padding:7px 0;border-radius:17px;font-size:10px;font-weight:700;color:#a99bb3}
 nav button span{display:block;font-size:19px;line-height:1.3}
-nav button.on{background:#ffeaf1;color:var(--rose)}
+nav button.on{background:#ffd3e5;color:var(--rose)}
 nav .badge{right:18%;top:2px}
 .overlay{display:none;position:fixed;inset:0;z-index:20;padding:26px;align-items:center;justify-content:center;text-align:center;background:rgba(36,10,46,.6);backdrop-filter:blur(8px)}
 .overlay.show{display:flex}
@@ -105,7 +104,7 @@ nav .badge{right:18%;top:2px}
 .sheet>p{text-align:center;color:var(--muted);font-size:13px;margin-bottom:16px}
 .sheet .primary{margin-top:14px}
 .sheet .plain{width:100%;padding:12px;margin-top:6px;font-weight:700;color:var(--muted)}
-#welcome{background:linear-gradient(160deg,#ffdbe8,#fff5f8 45%,#e9defc)}
+#welcome{background:linear-gradient(160deg,#ffc2da,#ffe8f1 45%,#ffc9e2)}
 .check{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:600}
 .check input{width:20px;height:20px;accent-color:var(--rose);flex:none}
 .pair{display:flex;justify-content:center;margin-bottom:14px}
@@ -141,7 +140,6 @@ nav .badge{right:18%;top:2px}
     <div class="card" id="card">
       <img id="cardImg" alt="">
       <button class="more" onclick="openSafety()" aria-label="Report or block">⋯</button>
-      <span class="demo-tag" id="cardDemo">Demo · not a real person</span>
       <span class="boosted" id="cardBoost">🚀 Boosted</span>
       <div class="stamp" id="likeStamp">LIKE</div><div class="stamp" id="nopeStamp">NOPE</div>
       <div class="info"><span class="status" id="cardStatus"></span><h2 id="cardName">Loading...</h2><p id="cardBio"></p><div class="chips" id="cardChips"></div></div>
@@ -194,8 +192,6 @@ nav .badge{right:18%;top:2px}
     <label>Interests (up to 5)</label><div class="picks" id="interests"></div>
   </div>
   <button class="primary" id="saveBtn" onclick="saveProfile()">Save profile</button>
-  <button class="pill" style="width:100%;margin-top:10px" onclick="checkApp()">Check app status</button>
-  <div class="box" id="status" style="display:none;margin-top:10px;font-size:12px;white-space:pre-line"></div>
 </section>
 </div>
 
@@ -241,13 +237,13 @@ const INTERESTS=["Music","Movies","Travel","Food","Gaming","Cricket","Football",
 const $=id=>document.getElementById(id);
 const tg=window.Telegram?.WebApp;
 const tgUser=tg?.initDataUnsafe?.user||null;   // UI autofill only, NOT verified identity
-if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#fff5f8');tg.setBackgroundColor('#fff5f8');tg.disableVerticalSwipes?.();}catch(e){}}
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#ffe8f1');tg.setBackgroundColor('#ffe8f1');tg.disableVerticalSwipes?.();}catch(e){}}
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('hd_'+(tgUser?.id||'web')+'_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('hd_'+(tgUser?.id||'web')+'_'+k,JSON.stringify(v))}catch(e){}}};
 let db,uid,me={},ready=false,busy=false;
 let queue=[],history=[],liked=new Set(),passed=new Set(),blocked=new Set(store.get('blocked',[]));
 let filters=store.get('filters',{gender:"",min:18,max:120});
-let picked=[],tab='in',swipes=0,rewardAd,interAd,adBusy=false,boosting=false,feedInfo='Feed not loaded yet',adInfo='No swipe ad tried yet',toastTimer;
+let picked=[],tab='in',swipes=0,rewardAd,interAd,adBusy=false,boosting=false,toastTimer;
 
 const now=()=>firebase.firestore.FieldValue.serverTimestamp();
 const myRef=()=>db.collection('profiles').doc(uid);
@@ -378,12 +374,6 @@ async function uploadPhoto(){
   finally{$('photo').value=''}
 }
 
-/* ---------- sample cards: shown only while there are few real users ---------- */
-const DEMO_UNTIL=20; // set to 0 to turn sample cards off
-const demoCards=()=>[['#ffd2e2','#d4537e','Add your photo and bio so people notice you.',['Music','Travel']],['#dccbff','#7f77dd','Swipe right to like, left to pass.',['Books','Food']],['#cdeee4','#1d9e75','Invite friends to see more real people here.',['Gaming','Art']]]
-  .map(([bg,fg,bio,interests],n)=>({id:'demo'+n,demo:true,name:`Demo profile ${n+1}`,bio,interests,
-    photoUrl:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130"><rect width="100" height="130" fill="${bg}"/><circle cx="50" cy="45" r="18" fill="${fg}"/><path d="M15 115c3-30 18-42 35-42s32 12 35 42z" fill="${fg}"/></svg>`)}));
-
 /* ---------- discover ---------- */
 async function refresh(){
   passed.clear();history=[];
@@ -393,14 +383,11 @@ async function refresh(){
     const all=await db.collection('profiles').limit(200).get();
     const top=await db.collection('profiles').where('boostUntil','>',Date.now()).limit(50).get();
     const found=new Map([...all.docs,...top.docs].map(d=>[d.id,{...d.data(),id:d.id}]));
-    const others=[...found.values()].filter(p=>p.id!==uid);
-    feedInfo=`Other profiles in database: ${others.length}\nNo name: ${others.filter(p=>!p.name).length}\nUnder 18: ${others.filter(p=>p.age&&p.age<18).length}\nAlready liked: ${others.filter(p=>liked.has(p.id)).length}\nBlocked: ${others.filter(p=>blocked.has(p.id)).length}\nFilter: ${filters.gender||'everyone'}, ${filters.min}-${filters.max}`;
     queue=[...found.values()].filter(p=>p.id!==uid&&visible(p)&&p.isActive!==false&&!liked.has(p.id)&&!blocked.has(p.id)
       &&(!filters.gender||p.gender===filters.gender)&&(!p.age||(p.age>=filters.min&&p.age<=filters.max)))
       .sort(()=>Math.random()-.5).sort((a,b)=>isBoosted(b)-isBoosted(a));
-    if([...found.values()].filter(p=>p.id!==uid&&visible(p)).length<DEMO_UNTIL) queue.push(...demoCards());
     render();
-  }catch(e){console.error(e);feedInfo='Load error: '+(e.code||e.message);toast('Could not load profiles.');queue=[];render()}
+  }catch(e){console.error(e);toast('Could not load profiles.');queue=[];render()}
 }
 function render(){
   const p=queue[0],c=$('card');
@@ -411,9 +398,6 @@ function render(){
   $('cardStatus').textContent=statusText(p);
   $('cardBoost').style.display=isBoosted(p)?'block':'none';
   $('cardName').textContent=p.age?`${p.name}, ${p.age}`:p.name;
-  $('cardDemo').style.display=p.demo?'block':'none';
-  if(p.demo) $('cardStatus').textContent='Sample card';
-  c.querySelector('.more').style.display=p.demo?'none':'';
   $('cardBio').textContent=(p.city?`📍 ${p.city} · `:'')+(p.bio||"Let's get to know each other ❤️");
   $('cardChips').replaceChildren(...(Array.isArray(p.interests)?p.interests.slice(0,5):[]).map(i=>el('span','chip',i)));
 }
@@ -445,7 +429,6 @@ function showMatch(p){
 }
 async function swipe(action){
   const p=queue[0];if(busy||!p)return;
-  if(p.demo){queue.shift();if(action!=='no')toast('This is a sample card, not a real person.');if(queue.length)render();else await refresh();maybeInterstitial();return}
   if(action==='super'&&!freeSuper()&&!bonus()) return toast('No Super Likes left. Watch an ad to get one.');
   busy=true;haptic('light');
   const c=$('card');c.style.transition='transform .28s';
@@ -487,7 +470,7 @@ async function applyFilters(){
   if(min>max) return toast('Min age is higher than max age.');
   filters={gender:$('fGender').value,min,max};store.set('filters',filters);hide('filters');showPage('discover');await refresh();
 }
-function openSafety(){if(queue[0]&&!queue[0].demo)show('safety')}
+function openSafety(){if(queue[0])show('safety')}
 async function block(report){
   const p=queue[0];if(!p)return hide('safety');
   if(report){
@@ -551,7 +534,7 @@ async function maybeInterstitial(){
   const ads=[()=>{if(!interAd)throw new Error('no AdsGram');return interAd.show()},()=>{if(!monetagReady())throw new Error('no Monetag');return window[MONETAG_FN]()}];
   if((swipes/AD_EVERY)%2===0) ads.reverse();
   adBusy=true;
-  try{const errs=[];for(const ad of ads){try{await ad();errs.push('Ad shown');break}catch(e){console.warn(e);errs.push(e?.description||e?.message||String(e))}}adInfo=errs.join(' | ')}
+  try{for(const ad of ads){try{await ad();break}catch(e){console.warn(e)}}}
   finally{adBusy=false}
 }
 
@@ -602,12 +585,6 @@ async function boost(){
     Object.assign(me,data);toast('🚀 Boost activated!');
   }catch(e){console.error(e);toast('Boost failed: '+(e.code||e.message))}
   finally{boosting=false;updateReward()}
-}
-
-async function checkApp(){
-  await refresh();
-  $('status').style.display='block';
-  $('status').textContent=`${feedInfo}\n\nSwipes this session: ${swipes}\nAdsGram loaded: ${interAd?'yes':'no'}\nMonetag loaded: ${monetagReady()?'yes':'no'}\nLast swipe ad: ${adInfo}`;
 }
 
 function invite(){
