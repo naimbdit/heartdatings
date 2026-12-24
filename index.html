@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#fff7fb">
 <title>HeartDatings ❤️</title>
 
@@ -26,13 +25,13 @@ body{
   background:var(--bg);
   color:var(--text);
   min-height:100vh;
-  padding-bottom:85px;
+  padding-bottom:90px;
 }
 button{font-family:inherit;cursor:pointer;border:0}
-.app{max-width:520px;margin:auto;min-height:100vh;position:relative}
+.app{max-width:520px;margin:auto;min-height:100vh}
 header{
-  padding:18px 18px 12px;
-  display:flex;align-items:center;justify-content:space-between;
+  padding:18px;display:flex;
+  align-items:center;justify-content:space-between;
 }
 .logo{
   font-size:24px;font-weight:900;
@@ -40,7 +39,6 @@ header{
   -webkit-background-clip:text;color:transparent;
 }
 .logo span{color:var(--pink)}
-.header-actions{display:flex;gap:10px}
 .round-btn{
   width:40px;height:40px;border-radius:50%;
   background:white;box-shadow:0 3px 14px #e9dbe8;
@@ -76,19 +74,21 @@ header{
 .action{
   width:58px;height:58px;border-radius:50%;
   background:white;box-shadow:0 5px 18px #d9c4d9;
-  font-size:25px;transition:.2s;
+  font-size:25px;
 }
-.action:active{transform:scale(.9)}
-.action.like{background:linear-gradient(135deg,#ff4b88,#ff75a7);color:white;width:67px;height:67px;font-size:29px}
+.action.like{
+  background:linear-gradient(135deg,#ff4b88,#ff75a7);
+  color:white;width:67px;height:67px;font-size:29px;
+}
 .action.super{color:#8b5cf6}
 .action.no{color:#ff526d}
+.empty{text-align:center;padding:65px 20px;color:var(--muted)}
+.empty .emoji{font-size:55px;margin-bottom:15px}
+.empty h3{color:var(--text);margin-bottom:8px}
 .section-card{
   background:white;border-radius:20px;padding:18px;
   margin:12px 0;box-shadow:0 4px 20px #eaddeb55;
 }
-.empty{text-align:center;padding:65px 20px;color:var(--muted)}
-.empty .emoji{font-size:55px;margin-bottom:15px}
-.empty h3{color:var(--text);margin-bottom:8px}
 .profile-top{
   text-align:center;background:white;padding:25px;
   border-radius:22px;margin-top:12px;
@@ -103,12 +103,16 @@ header{
   color:white;padding:14px 22px;border-radius:14px;
   font-weight:700;width:100%;margin-top:14px;
 }
+.primary:disabled{opacity:.5;cursor:not-allowed}
 input,textarea,select{
   width:100%;padding:14px;border:1px solid #eee0ed;
   border-radius:12px;margin-top:8px;font-size:14px;
   background:#fffafd;outline:none;color:var(--text);
 }
-label{display:block;font-size:13px;font-weight:700;margin-top:15px}
+label{
+  display:block;font-size:13px;font-weight:700;
+  margin-top:15px;
+}
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;
   max-width:520px;margin:auto;background:#fff;
@@ -124,11 +128,12 @@ label{display:block;font-size:13px;font-weight:700;margin-top:15px}
 .nav-item .ico{font-size:21px}
 .nav-item.active{color:var(--pink);font-weight:800}
 .status{
-  font-size:11px;text-align:center;color:#999;
-  padding:10px 15px 15px;
+  font-size:11px;text-align:center;
+  color:#999;padding:10px 15px 15px;
 }
 .toast{
-  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  position:fixed;top:20px;left:50%;
+  transform:translateX(-50%);
   background:#30243c;color:white;padding:13px 20px;
   border-radius:30px;font-size:13px;z-index:30;
   display:none;max-width:90%;text-align:center;
@@ -145,9 +150,6 @@ label{display:block;font-size:13px;font-weight:700;margin-top:15px}
 .modal-box .heart{font-size:65px}
 .modal-box h2{margin:12px 0;color:var(--pink)}
 .modal-box p{font-size:14px;color:var(--muted);line-height:1.5}
-@media(max-height:700px){
- .card{height:53vh;min-height:350px}
-}
 </style>
 </head>
 
@@ -156,56 +158,53 @@ label{display:block;font-size:13px;font-weight:700;margin-top:15px}
 
 <header>
   <div class="logo">HeartDatings <span>♥</span></div>
-  <div class="header-actions">
-    <button class="round-btn" onclick="showToast('Notifications coming soon ❤️')">♧</button>
-    <button class="round-btn" onclick="showPage('profile')">👤</button>
-  </div>
+  <button class="round-btn" onclick="showPage('profile')">👤</button>
 </header>
 
-<!-- DISCOVER -->
 <section class="page active" id="discover">
   <div class="heading">Discover ❤️</div>
   <div class="subheading">Find someone special today.</div>
 
   <div class="card" id="profileCard">
-    <img id="personImage" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800" alt="Profile">
+    <img id="personImage"
+      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800"
+      alt="Profile">
     <div class="card-info">
       <div class="card-name" id="personName">Sophia, 24</div>
-      <div class="card-bio" id="personBio">Love travelling, music and beautiful sunsets.</div>
+      <div class="card-bio" id="personBio">
+        Love travelling, music and beautiful sunsets.
+      </div>
       <div class="online">Online now</div>
     </div>
   </div>
 
-  <div class="actions">
+  <div class="actions" id="profileActions">
     <button class="action no" onclick="nextProfile('no')">✕</button>
     <button class="action super" onclick="nextProfile('super')">★</button>
     <button class="action like" onclick="nextProfile('like')">♥</button>
   </div>
 </section>
 
-<!-- LIKES -->
 <section class="page" id="likes">
   <div class="heading">Your Likes 💗</div>
-  <div class="subheading">People you liked will appear here.</div>
+  <div class="subheading">People you liked.</div>
   <div class="empty">
     <div class="emoji">💌</div>
     <h3>No likes yet</h3>
-    <p>Start discovering people to send likes.</p>
+    <p>Start discovering people.</p>
   </div>
 </section>
 
-<!-- MATCHES -->
 <section class="page" id="matches">
   <div class="heading">Your Matches 💕</div>
   <div class="subheading">Your special connections.</div>
   <div class="empty">
     <div class="emoji">💞</div>
     <h3>No matches yet</h3>
-    <p>When someone likes you back, your match appears here.</p>
+    <p>Your matches will appear here.</p>
   </div>
 </section>
 
-<!-- CHAT -->
 <section class="page" id="chat">
   <div class="heading">Messages 💬</div>
   <div class="subheading">Chat with your matches.</div>
@@ -216,24 +215,27 @@ label{display:block;font-size:13px;font-weight:700;margin-top:15px}
   </div>
 </section>
 
-<!-- PROFILE -->
 <section class="page" id="profile">
   <div class="heading">My Profile 👤</div>
-  <div class="subheading">Create your dating profile.</div>
+  <div class="subheading">Create and edit your profile.</div>
 
   <div class="profile-top">
     <img class="avatar" id="myAvatar"
-      src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300" alt="My profile">
+      src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300"
+      alt="My profile">
     <h2 id="myName">Your Name</h2>
-    <p style="color:#999;font-size:13px;margin-top:5px">HeartDatings Member</p>
+    <p id="profileStatus" style="color:#999;font-size:13px;margin-top:5px">
+      Loading profile...
+    </p>
   </div>
 
   <div class="section-card">
     <label>Your Name</label>
-    <input id="nameInput" placeholder="Enter your name">
+    <input id="nameInput" maxlength="50" placeholder="Enter your name">
 
     <label>Your Age</label>
-    <input id="ageInput" type="number" placeholder="Enter your age">
+    <input id="ageInput" type="number" min="18" max="120"
+      placeholder="Enter your age">
 
     <label>Gender</label>
     <select id="genderInput">
@@ -244,13 +246,17 @@ label{display:block;font-size:13px;font-weight:700;margin-top:15px}
     </select>
 
     <label>About You</label>
-    <textarea id="bioInput" rows="3" placeholder="Write something about yourself"></textarea>
+    <textarea id="bioInput" rows="3" maxlength="500"
+      placeholder="Write something about yourself"></textarea>
 
-    <button class="primary" onclick="saveProfile()">Save Profile</button>
+    <button class="primary" id="saveButton"
+      onclick="saveProfile()" disabled>
+      Connecting...
+    </button>
   </div>
 </section>
 
-<div class="status" id="firebaseStatus">Connecting to HeartDatings...</div>
+<div class="status" id="firebaseStatus">Connecting...</div>
 
 <nav class="bottom-nav">
   <button class="nav-item active" onclick="showPage('discover',this)">
@@ -285,6 +291,7 @@ label{display:block;font-size:13px;font-weight:700;margin-top:15px}
 <script>
 // Telegram Mini App
 const tg = window.Telegram?.WebApp;
+
 if(tg){
   tg.ready();
   tg.expand();
@@ -306,9 +313,11 @@ const firebaseConfig = {
 let auth = null;
 let db = null;
 let firebaseUser = null;
+let profileReady = false;
 
-function initializeFirebase(){
+async function initializeFirebase(){
   const status = document.getElementById('firebaseStatus');
+  const saveButton = document.getElementById('saveButton');
 
   try{
     if(!firebase.apps.length){
@@ -318,25 +327,128 @@ function initializeFirebase(){
     auth = firebase.auth();
     db = firebase.firestore();
 
-    auth.signInAnonymously()
-      .then(userCredential=>{
-        firebaseUser = userCredential.user;
-        status.textContent = "❤️ HeartDatings Connected";
-      })
-      .catch(error=>{
-        console.error(error);
-        status.textContent = "Firebase authentication error: " + error.code;
-      });
+    await auth.signInAnonymously();
+
+    firebaseUser = auth.currentUser;
+
+    if(!firebaseUser){
+      throw new Error("Authentication user not found");
+    }
+
+    status.textContent = "❤️ Firebase Connected";
+
+    await loadProfile();
+
+    profileReady = true;
+    saveButton.disabled = false;
+    saveButton.textContent = "Save Profile";
 
   }catch(error){
-    console.error(error);
-    status.textContent = "Firebase connection error";
+    console.error("Firebase error:",error);
+
+    status.textContent = "Connection error: " + error.code;
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Connection failed";
+
+    showToast("Firebase error: " + (error.code || error.message));
   }
 }
 
-initializeFirebase();
+// Load current user's profile
+async function loadProfile(){
+  const docRef = db.collection("profiles").doc(firebaseUser.uid);
+  const doc = await docRef.get();
 
-// Demo profiles
+  if(doc.exists){
+    const data = doc.data();
+
+    document.getElementById('nameInput').value = data.name || "";
+    document.getElementById('ageInput').value = data.age || "";
+    document.getElementById('genderInput').value = data.gender || "";
+    document.getElementById('bioInput').value = data.bio || "";
+
+    document.getElementById('myName').textContent =
+      data.name || "Your Name";
+
+    document.getElementById('profileStatus').textContent =
+      "Your profile is saved ❤️";
+
+  }else{
+    document.getElementById('profileStatus').textContent =
+      "Create your first profile";
+  }
+}
+
+// Save profile to Firestore
+async function saveProfile(){
+  if(!profileReady || !firebaseUser || !db){
+    showToast("Please wait for Firebase connection.");
+    return;
+  }
+
+  const name = document.getElementById('nameInput').value.trim();
+  const age = Number(document.getElementById('ageInput').value);
+  const gender = document.getElementById('genderInput').value;
+  const bio = document.getElementById('bioInput').value.trim();
+
+  if(!name || !age || !gender){
+    showToast("Please fill in all required fields.");
+    return;
+  }
+
+  if(!Number.isInteger(age) || age < 18 || age > 120){
+    showToast("Age must be between 18 and 120.");
+    return;
+  }
+
+  if(name.length > 50 || bio.length > 500){
+    showToast("Please shorten your information.");
+    return;
+  }
+
+  const button = document.getElementById('saveButton');
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try{
+    const docRef = db.collection("profiles").doc(firebaseUser.uid);
+    const existing = await docRef.get();
+
+    const profileData = {
+      name: name,
+      age: age,
+      gender: gender,
+      bio: bio,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    if(!existing.exists){
+      profileData.createdAt =
+        firebase.firestore.FieldValue.serverTimestamp();
+    }
+
+    await docRef.set(profileData,{merge:true});
+
+    document.getElementById('myName').textContent = name;
+
+    document.getElementById('profileStatus').textContent =
+      "Your profile is saved ❤️";
+
+    showToast("❤️ Profile saved successfully!");
+
+  }catch(error){
+    console.error("Profile save error:",error);
+    showToast("Save failed: " + (error.code || error.message));
+
+  }finally{
+    button.disabled = false;
+    button.textContent = "Save Profile";
+  }
+}
+
+// Demo discovery profiles
 const profiles = [
   {
     name:"Sophia, 24",
@@ -360,15 +472,17 @@ let currentProfile = 0;
 function renderProfile(){
   if(currentProfile >= profiles.length){
     document.getElementById('profileCard').innerHTML =
-      '<div class="empty"><div class="emoji">🌸</div><h3>You are all caught up!</h3><p>Come back later for more profiles.</p></div>';
-    document.querySelector('.actions').style.display='none';
+      '<div class="empty"><div class="emoji">🌸</div><h3>You are all caught up!</h3><p>Come back later.</p></div>';
+
+    document.getElementById('profileActions').style.display='none';
     return;
   }
 
   const p = profiles[currentProfile];
-  document.getElementById('personImage').src=p.image;
-  document.getElementById('personName').textContent=p.name;
-  document.getElementById('personBio').textContent=p.bio;
+
+  document.getElementById('personImage').src = p.image;
+  document.getElementById('personName').textContent = p.name;
+  document.getElementById('personBio').textContent = p.bio;
 }
 
 function nextProfile(action){
@@ -376,15 +490,14 @@ function nextProfile(action){
 
   const p = profiles[currentProfile];
 
-  if(action === 'like'){
-    showToast('❤️ Like sent!');
-  }else if(action === 'super'){
-    showToast('⭐ Super Like sent!');
-  }
+  if(action === 'like') showToast('❤️ Like sent!');
+  if(action === 'super') showToast('⭐ Super Like sent!');
 
   // Demo only: no real matching or database write.
   if(action !== 'no' && Math.random() > 0.65){
-    document.getElementById('matchName').textContent=p.name.split(',')[0];
+    document.getElementById('matchName').textContent =
+      p.name.split(',')[0];
+
     document.getElementById('matchModal').style.display='flex';
   }
 
@@ -397,10 +510,15 @@ function closeMatch(){
 }
 
 function showPage(page,button){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
   document.getElementById(page).classList.add('active');
 
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    n.classList.remove('active');
+  });
 
   if(button){
     button.classList.add('active');
@@ -414,36 +532,22 @@ function showPage(page,button){
 }
 
 let toastTimer;
+
 function showToast(message){
-  const toast=document.getElementById('toast');
-  toast.textContent=message;
+  const toast = document.getElementById('toast');
+
+  toast.textContent = message;
   toast.style.display='block';
+
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>toast.style.display='none',2200);
-}
 
-function saveProfile(){
-  const name=document.getElementById('nameInput').value.trim();
-  const age=document.getElementById('ageInput').value;
-  const gender=document.getElementById('genderInput').value;
-  const bio=document.getElementById('bioInput').value.trim();
-
-  if(!name || !age || !gender){
-    showToast('Please fill in your name, age and gender.');
-    return;
-  }
-
-  if(Number(age)<18){
-    showToast('You must be 18 or older.');
-    return;
-  }
-
-  // Local demo only. Not saved to Firestore.
-  document.getElementById('myName').textContent=name;
-  showToast('Profile preview updated!');
+  toastTimer = setTimeout(()=>{
+    toast.style.display='none';
+  },2500);
 }
 
 renderProfile();
+initializeFirebase();
 </script>
 </body>
 </html>
